@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata minClientVersion="3.3">
+    <id>eCams.Web.Activities</id>
+    <version>1.0.86</version>
+    <title>eCams.Web.Activities</title>
+    <authors>OITCOAKMALM</authors>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <description>Blank Library</description>
+    <tags>Library VisualBasic VB UiPathStudioLibrary UiPathObjects UiPathActivities</tags>
+    <repository type="GIT" url="https://va.ghe.com/software/PTEMSAI-UiPath-Libraries.git" branch="PTEMSAI916-Updated" commit="963d965341419806b4cde0335e56e072d83798be" />
+    <dependencies>
+      <group targetFramework="net8.0-windows7.0">
+        <dependency id="UiPath.System.Activities" version="26.8.0" />
+        <dependency id="UiPath.UIAutomation.Activities" version="26.10.3" />
+      </group>
+    </dependencies>
+    <contentFiles>
+      <files include="**/*.*" buildAction="None" />
+    </contentFiles>
+  </metadata>
+</package>

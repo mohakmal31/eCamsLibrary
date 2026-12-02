@@ -1,0 +1,290 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Deny_Claim" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_HCEURL" Type="InArgument(x:String)" />
+  </x:Members>
+  <this:Deny_Claim.in_HCEURL>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Deny_Claim.in_HCEURL>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>Deny_Claim_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.CV</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Activities.Runtime.Collections</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Deny_Claim" sap:VirtualizedContainerService.HintSize="1052.6666666666667,3263.3333333333335" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="658.6666666666666,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_1" Message="[&quot;Started 'Navigate to Resolve Errors.xaml'&quot;]" />
+    <ui:RetryScope LogRetriedExceptions="{x:Null}" RetriedExceptionsLogLevel="{x:Null}" DisplayName="Retry Scope" sap:VirtualizedContainerService.HintSize="658.6666666666666,3064" sap2010:WorkflowViewState.IdRef="RetryScope_2">
+      <ui:RetryScope.ActivityBody>
+        <ActivityAction>
+          <Sequence DisplayName="Action" sap:VirtualizedContainerService.HintSize="624.6666666666666,2184.6666666666665" sap2010:WorkflowViewState.IdRef="Sequence_8">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <TryCatch DisplayName="Try Catch - Resolve Claim Header" sap:VirtualizedContainerService.HintSize="590.6666666666666,2124.6666666666665" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <TryCatch.Try>
+                <uix:NApplicationCard sap2010:Annotation.AnnotationText="in_Config(&quot;eCAMS URL&quot;).ToString&#xA;&quot;https://vaww.hce.fsc.va.gov/ecams/CNSIControlServlet&quot;" AttachMode="ByInstance" CloseMode="[UiPath.UIAutomationNext.Enums.NAppCloseMode.Never]" DisplayName="Resolve Claim Header" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="552,1862.6666666666667" sap2010:WorkflowViewState.IdRef="NApplicationCard_2" InteractionMode="DebuggerApi" OpenMode="[UiPath.UIAutomationNext.Enums.NAppOpenMode.Never]" ScopeGuid="059dd9df-4b4b-4684-95b8-d92b8b031284" Version="V2" WindowResize="Maximize">
+                  <uix:NApplicationCard.Body>
+                    <ActivityAction x:TypeArguments="x:Object">
+                      <ActivityAction.Argument>
+                        <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                      </ActivityAction.Argument>
+                      <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="518,1633.3333333333333" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <uix:NCheckState DelayBefore="0.1" DisplayName="Identify Resolve Claim Header Page" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="484,955.3333333333334" sap2010:WorkflowViewState.IdRef="NCheckState_2" ScopeIdentifier="059dd9df-4b4b-4684-95b8-d92b8b031284" Timeout="1" Version="V4">
+                          <uix:NCheckState.IfExists>
+                            <Sequence DisplayName="Target appears" sap:VirtualizedContainerService.HintSize="450,227.33333333333334" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,167.33333333333334" sap2010:WorkflowViewState.IdRef="LogMessage_11" Level="Trace" Message="[&quot;Resolve button identified&quot;]" />
+                            </Sequence>
+                          </uix:NCheckState.IfExists>
+                          <uix:NCheckState.IfNotExists>
+                            <Sequence DisplayName="Target does not appear" sap:VirtualizedContainerService.HintSize="450,351.3333333333333" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_12" Level="Error" Message="[&quot;Failure to identify the 'Resolve' button - REFRESHING&quot;]" />
+                              <Throw Exception="[New SystemException(&quot;SE_UnableToIdentifyResolveClaimHeader&quot;)]" sap:VirtualizedContainerService.HintSize="416,114.66666666666667" sap2010:WorkflowViewState.IdRef="Throw_1" />
+                            </Sequence>
+                          </uix:NCheckState.IfNotExists>
+                          <uix:NCheckState.Target>
+                            <uix:TargetAnchorable BrowserURL="vaww.hce-preprod.fsc.va.gov/ecams/CNSIControlServlet" DesignTimeRectangle="1499, 911, 108, 36" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;html app='msedge.exe' htmlwindowname='*' title='*Header' /&gt;&lt;webctrl css-selector='body&amp;gt;table' tag='TABLE' /&gt;&lt;webctrl id='btnResolve' tableRow='1' tag='BUTTON' innertext='Resolve' /&gt;" Guid="592ded0f-8571-4fc3-85d1-de9bceabab8f" InformativeScreenshot="eeb62bdba7177c15aecf86170a1045f5.jpg" ScopeSelectorArgument="&lt;html app='msedge.exe' htmlwindowname='*' title='*Claim Header' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                          </uix:NCheckState.Target>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </uix:NCheckState>
+                        <Sequence DisplayName="Navigate To Resolve Errors" sap:VirtualizedContainerService.HintSize="484,618" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Trace" Message="[&quot;Navigating to Resolve Errors page&quot;]" />
+                          <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Resolve'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,191.33333333333334" sap2010:WorkflowViewState.IdRef="NClick_2" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="059dd9df-4b4b-4684-95b8-d92b8b031284" Version="V4">
+                            <uix:NClick.Target>
+                              <uix:TargetAnchorable BrowserURL="vaww.hce-preprod.fsc.va.gov/ecams/CNSIControlServlet" DesignTimeRectangle="1499, 911, 108, 36" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;html app='msedge.exe' htmlwindowname='*' title='*Claim Header' /&gt;&lt;webctrl css-selector='body&amp;gt;table' tag='TABLE' /&gt;&lt;webctrl id='btnResolve' tableRow='1' tag='BUTTON' innertext='Resolve' /&gt;" Guid="b6f3c5dc-9745-40f0-8965-b03fc7985c76" InformativeScreenshot="218f5411452ad93222f0a89064edcf41.jpg" ScopeSelectorArgument="&lt;html app='msedge.exe' htmlwindowname='9' title='*Claim Header' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                            </uix:NClick.Target>
+                          </uix:NClick>
+                          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,167.33333333333334" sap2010:WorkflowViewState.IdRef="LogMessage_7" Level="Trace" Message="[&quot;Clicked 'Resolve' button&quot;]" />
+                        </Sequence>
+                      </Sequence>
+                    </ActivityAction>
+                  </uix:NApplicationCard.Body>
+                  <uix:NApplicationCard.OCREngine>
+                    <ActivityFunc x:TypeArguments="sd:Image, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))">
+                      <ActivityFunc.Argument>
+                        <DelegateInArgument x:TypeArguments="sd:Image" Name="Image" />
+                      </ActivityFunc.Argument>
+                    </ActivityFunc>
+                  </uix:NApplicationCard.OCREngine>
+                  <uix:NApplicationCard.TargetApp>
+                    <uix:TargetApp Area="-11, -11, 1942, 1030" BrowserType="Edge" IconBase64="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" InformativeScreenshot="51d2f9b271764198e4d859ea466b917d.jpg" Selector="&lt;html app='msedge.exe' htmlwindowname='*' title='*Claim Header*' /&gt;&#xD;&#xA;&lt;webctrl id='ContentAreas' tag='TABLE' /&gt;&#xD;&#xA;&lt;webctrl id='newuitab' tableRow='5' tag='TD' /&gt;" Url="[in_HCEURL]" Version="V2">
+                      <uix:TargetApp.Arguments>
+                        <InArgument x:TypeArguments="x:String" />
+                      </uix:TargetApp.Arguments>
+                      <uix:TargetApp.FilePath>
+                        <InArgument x:TypeArguments="x:String" />
+                      </uix:TargetApp.FilePath>
+                      <uix:TargetApp.WorkingDirectory>
+                        <InArgument x:TypeArguments="x:String" />
+                      </uix:TargetApp.WorkingDirectory>
+                    </uix:TargetApp>
+                  </uix:NApplicationCard.TargetApp>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </uix:NApplicationCard>
+              </TryCatch.Try>
+              <TryCatch.Catches>
+                <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="556.6666666666666,23.333333333333332" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ActivityAction x:TypeArguments="s:Exception">
+                    <ActivityAction.Argument>
+                      <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                    </ActivityAction.Argument>
+                    <Sequence sap:VirtualizedContainerService.HintSize="416,284.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="382,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_9" Message="[exception.Message]" />
+                      <Rethrow sap:VirtualizedContainerService.HintSize="382,48" sap2010:WorkflowViewState.IdRef="Rethrow_1" />
+                    </Sequence>
+                  </ActivityAction>
+                </Catch>
+              </TryCatch.Catches>
+            </TryCatch>
+          </Sequence>
+        </ActivityAction>
+      </ui:RetryScope.ActivityBody>
+      <ui:RetryScope.Condition>
+        <ActivityFunc x:TypeArguments="x:Boolean">
+          <uix:NCheckState DisplayName="Resolve Claims Page - Check" HealingAgentBehavior="Disabled" sap:VirtualizedContainerService.HintSize="484,747.3333333333334" sap2010:WorkflowViewState.IdRef="NCheckState_3" Version="V5">
+            <uix:NCheckState.IfExists>
+              <Sequence DisplayName="Target appears" sap:VirtualizedContainerService.HintSize="450,227.33333333333334" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,167.33333333333334" sap2010:WorkflowViewState.IdRef="LogMessage_10" Message="[&quot;Successfully Identifed Resolve Errors Page&quot;]" />
+              </Sequence>
+            </uix:NCheckState.IfExists>
+            <uix:NCheckState.IfNotExists>
+              <Sequence DisplayName="Target does not appear" sap:VirtualizedContainerService.HintSize="450,227.33333333333334" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,167.33333333333334" sap2010:WorkflowViewState.IdRef="LogMessage_13" Level="Error" Message="[&quot;Unable To Identify Resolve Errors Page&quot;]" />
+              </Sequence>
+            </uix:NCheckState.IfNotExists>
+            <uix:NCheckState.Target>
+              <uix:TargetAnchorable BrowserURL="vaww.hce-preprod.fsc.va.gov/ecams/CNSIControlServlet" DesignTimeRectangle="99, 227, 164, 45" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;html app='msedge.exe' title='Resolve Errors*' /&gt;&#xD;&#xA;&lt;webctrl tableRow='1' tag='TABLE' /&gt;&#xD;&#xA;&lt;webctrl id='GridTitle' tableRow='1' tag='P' /&gt;" Guid="a7a9bdad-c550-4720-803b-1a5e698e76ed" InformativeScreenshot="85562c9387803b57e82582cdc8e417dd.jpg" ScopeSelectorArgument="&lt;wnd app='msedge.exe' title='Resolve Errors*' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+            </uix:NCheckState.Target>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </uix:NCheckState>
+        </ActivityFunc>
+      </ui:RetryScope.Condition>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:RetryScope>
+  </Sequence>
+</Activity>

@@ -1,0 +1,360 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>eCams Activities.Core</name>
+    </assembly>
+    <members>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Add_Other_Payers_Information(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String)">
+            <summary>
+            Invokes the Add Other Payers Information.xaml
+            </summary>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Add_Other_Payers_Information(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.Boolean)">
+            <summary>
+            Invokes the Add Other Payers Information.xaml
+            </summary>
+            <param name="isolated">Indicates whether to isolate executions (run them within a different process)</param>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.TempSandbox">
+            <summary>
+            Invokes the TempSandbox.xaml
+            </summary>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.TempSandbox(System.Boolean)">
+            <summary>
+            Invokes the TempSandbox.xaml
+            </summary>
+            <param name="isolated">Indicates whether to isolate executions (run them within a different process)</param>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Add_Other_Payer_Adjustment_Reason(System.String,System.String,System.String,System.String,System.String)">
+            <summary>
+            Invokes the Add Other Payer Adjustment Reason.xaml
+            </summary>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Add_Other_Payer_Adjustment_Reason(System.String,System.String,System.String,System.String,System.String,System.Boolean)">
+            <summary>
+            Invokes the Add Other Payer Adjustment Reason.xaml
+            </summary>
+            <param name="isolated">Indicates whether to isolate executions (run them within a different process)</param>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Navigate_To_Save_eCams_Report(System.String,System.String)">
+            <summary>
+            Invokes the Navigate To Save eCams Report.xaml
+            </summary>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Navigate_To_Save_eCams_Report(System.String,System.String,System.Boolean)">
+            <summary>
+            Invokes the Navigate To Save eCams Report.xaml
+            </summary>
+            <param name="isolated">Indicates whether to isolate executions (run them within a different process)</param>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.eCams_Login(System.String,System.Int32)">
+            <summary>
+            Invokes the eCams Login.xaml
+            </summary>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.eCams_Login(System.String,System.Int32,System.Boolean)">
+            <summary>
+            Invokes the eCams Login.xaml
+            </summary>
+            <param name="isolated">Indicates whether to isolate executions (run them within a different process)</param>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Submit_Resolve(System.String)">
+            <summary>
+            Invokes the Submit Resolve.xaml
+            </summary>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Submit_Resolve(System.String,System.Boolean)">
+            <summary>
+            Invokes the Submit Resolve.xaml
+            </summary>
+            <param name="isolated">Indicates whether to isolate executions (run them within a different process)</param>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Navigate_To_Inquire_Claims(System.String)">
+            <summary>
+            Invokes the Navigate To Inquire Claims.xaml
+            </summary>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Navigate_To_Inquire_Claims(System.String,System.Boolean)">
+            <summary>
+            Invokes the Navigate To Inquire Claims.xaml
+            </summary>
+            <param name="isolated">Indicates whether to isolate executions (run them within a different process)</param>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Deny_Claim">
+            <summary>
+            Invokes the Deny Claim.xaml
+            </summary>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Deny_Claim(System.Boolean)">
+            <summary>
+            Invokes the Deny Claim.xaml
+            </summary>
+            <param name="isolated">Indicates whether to isolate executions (run them within a different process)</param>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Open_TCN___Inquire_Claims_Header_Page(System.String,System.String)">
+            <summary>
+            Invokes the Open TCN - Inquire Claims Header Page.xaml
+            </summary>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Open_TCN___Inquire_Claims_Header_Page(System.String,System.String,System.Boolean)">
+            <summary>
+            Invokes the Open TCN - Inquire Claims Header Page.xaml
+            </summary>
+            <param name="isolated">Indicates whether to isolate executions (run them within a different process)</param>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Extract_Repo_Key(System.String)">
+            <summary>
+            Invokes the Extract Repo Key.xaml
+            </summary>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Extract_Repo_Key(System.String,System.Boolean)">
+            <summary>
+            Invokes the Extract Repo Key.xaml
+            </summary>
+            <param name="isolated">Indicates whether to isolate executions (run them within a different process)</param>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Close_Inquire_Claims_Header_Page(System.String)">
+            <summary>
+            Invokes the Close Inquire Claims Header Page.xaml
+            </summary>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Close_Inquire_Claims_Header_Page(System.String,System.Boolean)">
+            <summary>
+            Invokes the Close Inquire Claims Header Page.xaml
+            </summary>
+            <param name="isolated">Indicates whether to isolate executions (run them within a different process)</param>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Filter_Search(System.String,System.String,System.String)">
+            <summary>
+            Invokes the Filter Search.xaml
+            </summary>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Filter_Search(System.String,System.String,System.String,System.Boolean)">
+            <summary>
+            Invokes the Filter Search.xaml
+            </summary>
+            <param name="isolated">Indicates whether to isolate executions (run them within a different process)</param>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Close_Other_Payers_Page(System.String)">
+            <summary>
+            Invokes the Close Other Payers Page.xaml
+            </summary>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Close_Other_Payers_Page(System.String,System.Boolean)">
+            <summary>
+            Invokes the Close Other Payers Page.xaml
+            </summary>
+            <param name="isolated">Indicates whether to isolate executions (run them within a different process)</param>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Navigate_to_Resolve_Errors_Main(System.String)">
+            <summary>
+            Invokes the Navigate to Resolve Errors Main.xaml
+            </summary>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Navigate_to_Resolve_Errors_Main(System.String,System.Boolean)">
+            <summary>
+            Invokes the Navigate to Resolve Errors Main.xaml
+            </summary>
+            <param name="isolated">Indicates whether to isolate executions (run them within a different process)</param>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Handle_Popups(System.String)">
+            <summary>
+            Invokes the Handle Popups.xaml
+            </summary>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Handle_Popups(System.String,System.Boolean)">
+            <summary>
+            Invokes the Handle Popups.xaml
+            </summary>
+            <param name="isolated">Indicates whether to isolate executions (run them within a different process)</param>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Close_Correspondence_Retrieval_Page(System.String)">
+            <summary>
+            Invokes the Close Correspondence Retrieval Page.xaml
+            </summary>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Close_Correspondence_Retrieval_Page(System.String,System.Boolean)">
+            <summary>
+            Invokes the Close Correspondence Retrieval Page.xaml
+            </summary>
+            <param name="isolated">Indicates whether to isolate executions (run them within a different process)</param>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Resolve_Errors(System.String,System.String)">
+            <summary>
+            Invokes the Resolve Errors.xaml
+            </summary>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Resolve_Errors(System.String,System.String,System.Boolean)">
+            <summary>
+            Invokes the Resolve Errors.xaml
+            </summary>
+            <param name="isolated">Indicates whether to isolate executions (run them within a different process)</param>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Navigate_To_Resolve_Claims(System.String)">
+            <summary>
+            Invokes the Navigate To Resolve Claims.xaml
+            </summary>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Navigate_To_Resolve_Claims(System.String,System.Boolean)">
+            <summary>
+            Invokes the Navigate To Resolve Claims.xaml
+            </summary>
+            <param name="isolated">Indicates whether to isolate executions (run them within a different process)</param>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Enter_Resolve_Error_Comments(System.String,System.String)">
+            <summary>
+            Invokes the Enter Resolve Error Comments.xaml
+            </summary>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Enter_Resolve_Error_Comments(System.String,System.String,System.Boolean)">
+            <summary>
+            Invokes the Enter Resolve Error Comments.xaml
+            </summary>
+            <param name="isolated">Indicates whether to isolate executions (run them within a different process)</param>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Add_Error_Codes(System.String[],System.String)">
+            <summary>
+            Invokes the Add Error Codes.xaml
+            </summary>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Add_Error_Codes(System.String[],System.String,System.Boolean)">
+            <summary>
+            Invokes the Add Error Codes.xaml
+            </summary>
+            <param name="isolated">Indicates whether to isolate executions (run them within a different process)</param>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Open_TCN___Correspondence_Retrieval_Page(System.String)">
+            <summary>
+            Invokes the Open TCN - Correspondence Retrieval Page.xaml
+            </summary>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Open_TCN___Correspondence_Retrieval_Page(System.String,System.Boolean)">
+            <summary>
+            Invokes the Open TCN - Correspondence Retrieval Page.xaml
+            </summary>
+            <param name="isolated">Indicates whether to isolate executions (run them within a different process)</param>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.eCams_Logoff(System.String,System.String)">
+            <summary>
+            Invokes the eCams Logoff.xaml
+            </summary>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.eCams_Logoff(System.String,System.String,System.Boolean)">
+            <summary>
+            Invokes the eCams Logoff.xaml
+            </summary>
+            <param name="isolated">Indicates whether to isolate executions (run them within a different process)</param>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Change_Payer_Responsibility_Position(System.String,System.String)">
+            <summary>
+            Invokes the Change Payer Responsibility Position.xaml
+            </summary>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Change_Payer_Responsibility_Position(System.String,System.String,System.Boolean)">
+            <summary>
+            Invokes the Change Payer Responsibility Position.xaml
+            </summary>
+            <param name="isolated">Indicates whether to isolate executions (run them within a different process)</param>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Execute_Save_As_Download_Excel(System.String)">
+            <summary>
+            Invokes the Execute Save As Download Excel.xaml
+            </summary>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Execute_Save_As_Download_Excel(System.String,System.Boolean)">
+            <summary>
+            Invokes the Execute Save As Download Excel.xaml
+            </summary>
+            <param name="isolated">Indicates whether to isolate executions (run them within a different process)</param>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Close_Download_Window(System.String)">
+            <summary>
+            Invokes the Close Download Window.xaml
+            </summary>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Close_Download_Window(System.String,System.Boolean)">
+            <summary>
+            Invokes the Close Download Window.xaml
+            </summary>
+            <param name="isolated">Indicates whether to isolate executions (run them within a different process)</param>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Navigate_To_Resolve_Errors_Code(System.String)">
+            <summary>
+            Invokes the Navigate To Resolve Errors Code.xaml
+            </summary>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Navigate_To_Resolve_Errors_Code(System.String,System.Boolean)">
+            <summary>
+            Invokes the Navigate To Resolve Errors Code.xaml
+            </summary>
+            <param name="isolated">Indicates whether to isolate executions (run them within a different process)</param>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Extract_Report_Type(System.String)">
+            <summary>
+            Invokes the Extract Report Type.xaml
+            </summary>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Extract_Report_Type(System.String,System.Boolean)">
+            <summary>
+            Invokes the Extract Report Type.xaml
+            </summary>
+            <param name="isolated">Indicates whether to isolate executions (run them within a different process)</param>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Close_Error_Window(System.String)">
+            <summary>
+            Invokes the Close Error Window.xaml
+            </summary>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Close_Error_Window(System.String,System.Boolean)">
+            <summary>
+            Invokes the Close Error Window.xaml
+            </summary>
+            <param name="isolated">Indicates whether to isolate executions (run them within a different process)</param>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Open_Resolve_Error_Comment_Box(System.String,System.Int32)">
+            <summary>
+            Invokes the Open Resolve Error Comment Box.xaml
+            </summary>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Open_Resolve_Error_Comment_Box(System.String,System.Int32,System.Boolean)">
+            <summary>
+            Invokes the Open Resolve Error Comment Box.xaml
+            </summary>
+            <param name="isolated">Indicates whether to isolate executions (run them within a different process)</param>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Navigate_To_Other_Payers(System.String)">
+            <summary>
+            Invokes the Navigate To Other Payers.xaml
+            </summary>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Navigate_To_Other_Payers(System.String,System.Boolean)">
+            <summary>
+            Invokes the Navigate To Other Payers.xaml
+            </summary>
+            <param name="isolated">Indicates whether to isolate executions (run them within a different process)</param>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Navigate_to_Add_Errors(System.String)">
+            <summary>
+            Invokes the Navigate to Add Errors.xaml
+            </summary>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Navigate_to_Add_Errors(System.String,System.Boolean)">
+            <summary>
+            Invokes the Navigate to Add Errors.xaml
+            </summary>
+            <param name="isolated">Indicates whether to isolate executions (run them within a different process)</param>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Add_Error_Action(System.String)">
+            <summary>
+            Invokes the Add Error Action.xaml
+            </summary>
+        </member>
+        <member name="M:eCamsActivities.WorkflowRunnerService.Add_Error_Action(System.String,System.Boolean)">
+            <summary>
+            Invokes the Add Error Action.xaml
+            </summary>
+            <param name="isolated">Indicates whether to isolate executions (run them within a different process)</param>
+        </member>
+    </members>
+</doc>

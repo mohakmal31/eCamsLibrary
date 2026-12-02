@@ -1,0 +1,300 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Extract_Repo_Key" this:Extract_Repo_Key.in_eCamsHCEURL="https://vaww.hce-preprod.fsc.va.gov/ecams/CNSIControlServlet" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:sd2="clr-namespace:System.Data;assembly=Studio.Generated.TypedDataTable12" xmlns:sd3="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="out_ExtractedRepoKey" Type="OutArgument(x:String)" />
+    <x:Property Name="in_eCamsHCEURL" Type="InArgument(x:String)" />
+    <x:Property Name="out_ExtractedReportType" Type="OutArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>Extract_Repo_Key_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.CV</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities.Models</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Activities.Runtime.Collections</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.ExtractData</x:String>
+      <x:String>UiPath.DataTableUtilities</x:String>
+      <x:String>System.Numerics</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>Microsoft.Extensions.DependencyModel</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataTable12</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataTable9</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataTable7</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataTable10</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataTable8</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataTable2</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataTable11</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataTable3</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataTable6</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataTable1</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataTable4</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataTable5</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataTable12</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Extract_Repo_Key" sap:VirtualizedContainerService.HintSize="586,3131.3333333333335" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="586,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_5" Message="[&quot;Starting 'Extract Repo Key.xaml'&quot;]" />
+    <uix:NCheckState DisplayName="Check App State 'REPOSITORY KEY▲▽'" HealingAgentBehavior="Disabled" sap:VirtualizedContainerService.HintSize="586,2764.6666666666665" sap2010:WorkflowViewState.IdRef="NCheckState_1" Version="V5">
+      <uix:NCheckState.IfExists>
+        <Sequence DisplayName="Target appears" sap:VirtualizedContainerService.HintSize="552,2088.6666666666665" sap2010:WorkflowViewState.IdRef="Sequence_3">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="518,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_1" Message="[&quot;Located Repo Key - Extracting Repo Key&quot;]" />
+          <uix:NApplicationCard AttachMode="ByInstance" CloseMode="[UiPath.UIAutomationNext.Enums.NAppCloseMode.Never]" DisplayName="Edge Correspondence Retrieval Page" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="518,1852" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" OpenMode="[UiPath.UIAutomationNext.Enums.NAppOpenMode.Never]" ScopeGuid="5f169418-7024-4f66-8643-510622e48694" Version="V2">
+            <uix:NApplicationCard.Body>
+              <ActivityAction x:TypeArguments="x:Object">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                </ActivityAction.Argument>
+                <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="484,1645.3333333333333" sap2010:WorkflowViewState.IdRef="Sequence_2">
+                  <Sequence.Variables>
+                    <Variable x:TypeArguments="x:String" Name="extractedRepoKey" />
+                    <Variable x:TypeArguments="x:String" Name="extractedReportType" />
+                  </Sequence.Variables>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="450,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_2" Message="[&quot;Extracting Repo Key&quot;]" />
+                  <Sequence DisplayName="Get Row Count" sap:VirtualizedContainerService.HintSize="450,772.6666666666666" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                    <Sequence.Variables>
+                      <Variable x:TypeArguments="sd2:DataTable12" Name="repoKeyDatatable" />
+                    </Sequence.Variables>
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_7" Message="[&quot;Extracting All Rows Of Datatable&quot;]" />
+                    <uix:NExtractDataGeneric x:TypeArguments="sd2:DataTable12" ContinueOnError="True" DelayAfter="1" DelayBefore="1" DisplayName="Extract Table Data 'ImagesAttachments Retr…'" ExtractDataSettings="&lt;Table xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xmlns:xsd='http://www.w3.org/2001/XMLSchema' Type='Table' AddCvHeader='true' IsScrollEnabled='false'&gt;&#xD;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='REPOSITORY KEY&amp;#xA;▲▽' ReferenceIdx='0' Name='REPOSITORY KEY ▲▽'&gt;&#xD;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xD;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xD;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xD;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xD;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xD;&#xA;&#x9;&lt;/Column&gt;&#xD;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='IMAGE ID&amp;#xA;▲▼' ReferenceIdx='1' Name='IMAGE ID ▲▼'&gt;&#xD;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xD;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xD;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xD;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xD;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xD;&#xA;&#x9;&lt;/Column&gt;&#xD;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='IMAGE TITLE&amp;#xA;▲▼' ReferenceIdx='2' Name='IMAGE TITLE ▲▼'&gt;&#xD;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xD;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xD;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xD;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xD;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xD;&#xA;&#x9;&lt;/Column&gt;&#xD;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='CREATED BY&amp;#xA;▲▼' ReferenceIdx='3' Name='CREATED BY ▲▼'&gt;&#xD;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xD;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xD;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xD;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xD;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xD;&#xA;&#x9;&lt;/Column&gt;&#xD;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='CREATED DATE&amp;#xA;▲▼' ReferenceIdx='4' Name='CREATED DATE ▲▼'&gt;&#xD;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xD;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xD;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xD;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xD;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xD;&#xA;&#x9;&lt;/Column&gt;&#xD;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='TCN&amp;#xA;▲▼' ReferenceIdx='5' Name='TCN ▲▼'&gt;&#xD;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xD;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xD;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xD;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xD;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xD;&#xA;&#x9;&lt;/Column&gt;&#xD;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='REPORT TYPE&amp;#xA;▲▼' ReferenceIdx='6' Name='REPORT TYPE ▲▼'&gt;&#xD;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xD;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xD;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xD;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xD;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xD;&#xA;&#x9;&lt;/Column&gt;&#xD;&#xA;&lt;/Table&gt;" ExtractMetadata="&lt;extract-table get_columns_name='1' get_empty_columns='1' columns_name_source='Longest'&gt;&lt;column name='REPOSITORY KEY&amp;#xA;▲▽' attr='fulltext' /&gt;&lt;column name='IMAGE ID&amp;#xA;▲▼' attr='fulltext' /&gt;&lt;column name='IMAGE TITLE&amp;#xA;▲▼' attr='fulltext' /&gt;&lt;column name='CREATED BY&amp;#xA;▲▼' attr='fulltext' /&gt;&lt;column name='CREATED DATE&amp;#xA;▲▼' attr='fulltext' /&gt;&lt;column name='TCN&amp;#xA;▲▼' attr='fulltext' /&gt;&lt;column name='REPORT TYPE&amp;#xA;▲▼' attr='fulltext' /&gt;&lt;/extract-table&gt;" ExtractedData="[repoKeyDatatable]" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,139.33333333333334" sap2010:WorkflowViewState.IdRef="NExtractDataGeneric`1_1" LimitExtractionTo="None" MaximumResults="0" ScopeIdentifier="5f169418-7024-4f66-8643-510622e48694" Version="V5">
+                      <uix:NExtractDataGeneric.Target>
+                        <uix:TargetAnchorable BrowserURL="https://vaww.hce-preprod.fsc.va.gov/ecams/CNSIControlServlet?fhdn%3AUserAction=pgImageRetrieval&amp;fhdn%3AModuleName=Claims&amp;fhdn%3APageName=dlgAttachments&amp;fhdn%3ACLAIM_OPERATION=Resolve&amp;fhdn%3ATCN=302618900000226000&amp;fhdn%3ARX_CLAIM_NMBR=null&amp;fhdn%3AshowAddImageFlag=true&amp;fhdn%3ACLM_SOURCE_CODE=Paper&amp;fhdn%3AmodulePrefix=CP&amp;fhdn%3AuploadFileToE2Vault=true&amp;fhdn%3AfileUploadLimit=50&amp;fhdn%3ArestrictExtensionList=.txt%2C.gif%2C.jpg%2C.jpe%2C.jpeg%2C.html%2C.htm%2C.pdf%2C.xls%2C.tif%2C.tiff%2C.doc&amp;fhdn%3AIsDialog=Y&amp;fhdn%3ACLAIM_ADJUDICATED=N&amp;fhdn%3ACLAIM_LINE_SID=&amp;fhdn%3ACLM_HDR_X_LN_INDCTR=H&amp;fhdn%3ANONCEID=6A5F300FF29569A7632B095F3ED18E5608C5BC09&amp;fhdn%3AECAMSKEY=8909D7A1EA1556553285EEFF49E3D18F27A812422F5598A813EAF3E3057B2FC1AF4818E13DEE4B22AD192A9DFD66B9C4B9D0&amp;fhdn%3ACLM_X_PROGRAM_CODE=NNC&amp;fhdn%3AECAMS_NONCE=fhdn%3ACLAIM_ADJUDICATED%3DN%26fhdn%3ACLAIM_LINE_SID%3D%26fhdn%3ACLAIM_OPERATION%3DResolve%26fhdn%3ACLM_HDR_X_LN_INDCTR%3DH%26fhdn%3ACLM_SOURCE_CODE%3DPaper%26fhdn%3ACLM_X_PROGRAM_CODE%3DNNC%26fhdn%3AECAMSKEY%3D8909D7A1EA1556553285EEFF49E3D18F27A812422F5598A813EAF3E3057B2FC1AF4818E13DEE4B22AD192A9DFD66B9C4B9D0%26fhdn%3AIsDialog%3DY%26fhdn%3AModuleName%3DClaims%26fhdn%3ANONCEID%3D6A5F300FF29569A7632B095F3ED18E5608C5BC09%26fhdn%3APageName%3DdlgAttachments%26fhdn%3ARX_CLAIM_NMBR%3Dnull%26fhdn%3ATCN%3D302618900000226000%26fhdn%3AUserAction%3DpgImageRetrieval%26fhdn%3AfileUploadLimit%3D50%26fhdn%3AmodulePrefix%3DCP%26fhdn%3ArestrictExtensionList%3D.txt%2C.gif%2C.jpg%2C.jpe%2C.jpeg%2C.html%2C.htm%2C.pdf%2C.xls%2C.tif%2C.tiff%2C.doc%26fhdn%3AshowAddImageFlag%3Dtrue%26fhdn%3AuploadFileToE2Vault%3Dtrue%3ASplitter%3A3cc793dc72f3c03f5a8ae650f607c999e89f5bceaf509febccf65ef62a4fc2a4108ed82da6d7b160fb57df8278bfc3a64a9252fa9c34953de8bbc85ac330a0cb#" ContentHash="dlQGOD9raEq1OBRW8MhkpQ" DesignTimeRectangle="42, 453, 1836, 111" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname='Images/Attachments Retrieval Page' parentid='complex' tableRow='1' tag='TABLE' /&gt;" Guid="27d8c5b0-789f-4d91-b7b2-91b03fb81923" InformativeScreenshot="ad4fbd964473166cfca946b1e1f8aa52.jpg" Reference="36AnEsyVBUaLyN8dhOMJMw/88vDeIvDGkOW6lZhCSbryQ" ScopeSelectorArgument="&lt;html app='msedge.exe' htmlwindowname='41' title='Correspondence Retrieval Page' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                      </uix:NExtractDataGeneric.Target>
+                    </uix:NExtractDataGeneric>
+                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_8" Message="[&quot;Repo Key DT Row Count: &quot; + repoKeyDatatable.RowCount.ToString]" />
+                    <ui:InvokeCode ContinueOnError="{x:Null}" Code="' Column indexes as you specified&#xD;&#xA;Dim repoKeyCol As Integer = 0&#xD;&#xA;Dim reportTypeCol As Integer = 6&#xD;&#xA;&#xD;&#xA;Dim repoKeys As New List(Of String)&#xD;&#xA;Dim reportTypes As New List(Of String)&#xD;&#xA;&#xD;&#xA;For Each row As DataRow In inputDataTable.Rows&#xD;&#xA;    Dim rk As String = If(row(repoKeyCol) Is Nothing, &quot;&quot;, row(repoKeyCol).ToString().Trim())&#xD;&#xA;    Dim rt As String = If(row(reportTypeCol) Is Nothing, &quot;&quot;, row(reportTypeCol).ToString().Trim())&#xD;&#xA;    repoKeys.Add(rk)&#xD;&#xA;    reportTypes.Add(rt)&#xD;&#xA;Next&#xD;&#xA;&#xD;&#xA;If inputDataTable.Rows.Count = 0 Then&#xD;&#xA;    Throw New Exception(&quot;No rows provided.&quot;)&#xD;&#xA;End If&#xD;&#xA;&#xD;&#xA;' Case 1: single row&#xD;&#xA;If inputDataTable.Rows.Count = 1 Then&#xD;&#xA;    outRepoKey = repoKeys(0)&#xD;&#xA;    outReportType = reportTypes(0)&#xD;&#xA;    Return&#xD;&#xA;End If&#xD;&#xA;&#xD;&#xA;' Case 2: multiple rows&#xD;&#xA;Dim distinctRepoKeys As List(Of String) = repoKeys.Distinct().ToList()&#xD;&#xA;&#xD;&#xA;If distinctRepoKeys.Count &gt; 1 Then&#xD;&#xA;    Throw New Exception(&quot;Repository Key mismatch across rows: found &quot; &amp; distinctRepoKeys.Count &amp; &quot; distinct keys [&quot; &amp; String.Join(&quot;, &quot;, distinctRepoKeys) &amp; &quot;]. Cannot reconcile.&quot;)&#xD;&#xA;End If&#xD;&#xA;&#xD;&#xA;Dim finalRepoKey As String = distinctRepoKeys(0)&#xD;&#xA;&#xD;&#xA;Dim distinctReportTypes As List(Of String) = reportTypes.Distinct().ToList()&#xD;&#xA;Dim nonBlankTypes As List(Of String) = reportTypes.Where(Function(t) t &lt;&gt; &quot;&quot;).Distinct().ToList()&#xD;&#xA;&#xD;&#xA;' All identical (including all blank)&#xD;&#xA;If distinctReportTypes.Count = 1 Then&#xD;&#xA;    outRepoKey = finalRepoKey&#xD;&#xA;    outReportType = distinctReportTypes(0)&#xD;&#xA;    Return&#xD;&#xA;End If&#xD;&#xA;&#xD;&#xA;' Only one non-blank type among mixed blank/non-blank rows&#xD;&#xA;If nonBlankTypes.Count = 1 Then&#xD;&#xA;    outRepoKey = finalRepoKey&#xD;&#xA;    outReportType = nonBlankTypes(0)&#xD;&#xA;    Return&#xD;&#xA;End If&#xD;&#xA;&#xD;&#xA;' Multiple distinct non-blank types -&gt; prefer Explanation of Benefits&#xD;&#xA;If nonBlankTypes.Count &gt; 1 Then&#xD;&#xA;    Dim eobMatch As String = nonBlankTypes.FirstOrDefault(Function(t) t.ToLower().Contains(&quot;explanation of benefits&quot;))&#xD;&#xA;    If eobMatch IsNot Nothing Then&#xD;&#xA;        outRepoKey = finalRepoKey&#xD;&#xA;        outReportType = eobMatch&#xD;&#xA;        Return&#xD;&#xA;    End If&#xD;&#xA;&#xD;&#xA;    Throw New Exception(&quot;Report Type conflict for Repository Key &quot;&quot;&quot; &amp; finalRepoKey &amp; &quot;&quot;&quot;: found multiple distinct populated report types [&quot; &amp; String.Join(&quot;, &quot;, nonBlankTypes) &amp; &quot;], and none is &quot;&quot;Explanation of Benefits&quot;&quot;. Cannot reconcile.&quot;)&#xD;&#xA;End If&#xD;&#xA;&#xD;&#xA;Throw New Exception(&quot;Unexpected state while reconciling report types.&quot;)" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="416,188" sap2010:WorkflowViewState.IdRef="InvokeCode_1">
+                      <ui:InvokeCode.Arguments>
+                        <InArgument x:TypeArguments="sd3:DataTable" x:Key="inputDataTable">
+                          <VisualBasicValue x:TypeArguments="sd3:DataTable" ExpressionText="repoKeyDatatable" />
+                        </InArgument>
+                        <OutArgument x:TypeArguments="x:String" x:Key="outRepoKey">
+                          <VisualBasicReference x:TypeArguments="x:String" ExpressionText="extractedRepoKey" />
+                        </OutArgument>
+                        <OutArgument x:TypeArguments="x:String" x:Key="outReportType">
+                          <VisualBasicReference x:TypeArguments="x:String" ExpressionText="extractedReportType" />
+                        </OutArgument>
+                      </ui:InvokeCode.Arguments>
+                    </ui:InvokeCode>
+                  </Sequence>
+                  <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="450,57.333333333333336" sap2010:WorkflowViewState.IdRef="CommentOut_1">
+                    <ui:CommentOut.Body>
+                      <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="416,108" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="382,48" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <TryCatch.Try>
+                            <uix:NGetText DelayAfter="1" DelayBefore="1" DisplayName="Extract Repo Key" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="400,107.33333333333333" sap2010:WorkflowViewState.IdRef="NGetText_1" ScopeIdentifier="5f169418-7024-4f66-8643-510622e48694" TextString="[extractedRepoKey]" Version="V5">
+                              <uix:NGetText.Target>
+                                <uix:TargetAnchorable BrowserURL="vaww.hce.fsc.va.gov/ecams/CNSIControlServlet" ContentHash="Y0S6whLllE6peuInJEK8cA" DesignTimeRectangle="43, 567, 403, 25" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname='Images/Attachments Retrieval Page' parentid='complex' tableRow='1' tag='TABLE' colName='   REPOSITORY KEY▲▽    document.addEventListener(&amp;quot;DOMContentLoaded&amp;quot;, function () {document.getElementById(&amp;apos;Grid1REPOSITORYKEY&amp;apos;).addEventListener(&amp;quot;click&amp;quot;, function () { if(typeof improperAccessCheck != &amp;apos;function&amp;apos; || improperAccessCheck()){ javascript:sortGenericGrid(&amp;apos;frmGenericListPage&amp;apos;,&amp;apos;Grid1&amp;apos;,&amp;apos;SRT&amp;apos;,&amp;apos;REPOSITORY KEY&amp;apos;,&amp;apos;1&amp;apos;); event.preventDefault();}}); });' /&gt;&lt;webctrl tableRow='2' tag='TD' colName='   REPOSITORY KEY▲▽    document.addEventListener(&amp;quot;DOMContentLoaded&amp;quot;, function () {document.getElementById(&amp;apos;Grid1REPOSITORYKEY&amp;apos;).addEventListener(&amp;quot;click&amp;quot;, function () { if(typeof improperAccessCheck != &amp;apos;function&amp;apos; || improperAccessCheck()){ javascript:sortGenericGrid(&amp;apos;frmGenericListPage&amp;apos;,&amp;apos;Grid1&amp;apos;,&amp;apos;SRT&amp;apos;,&amp;apos;REPOSITORY KEY&amp;apos;,&amp;apos;1&amp;apos;); event.preventDefault();}}); });' innertext='*' visibleinnertext='*' /&gt;" Guid="a1c77178-b3fb-4bf0-9659-b5dd5c19fd5e" InformativeScreenshot="59265b8a0e6ed8c9f1e9ed6eaec1a91c.jpg" Reference="pUnYW1eZHU6vfxaReB-66g/ItC8JKWHKkWpbsRXVHTdEQ" ScopeSelectorArgument="&lt;html app='msedge.exe' htmlwindowname='*' title='Correspondence Retrieval Page' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="None" />
+                              </uix:NGetText.Target>
+                            </uix:NGetText>
+                          </TryCatch.Try>
+                          <TryCatch.Catches>
+                            <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="404.6666666666667,23.333333333333332" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <ActivityAction x:TypeArguments="s:Exception">
+                                <ActivityAction.Argument>
+                                  <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                                </ActivityAction.Argument>
+                                <Throw Exception="[New SystemException(&quot;SE_Failed To Extract Repo Key&quot;)]" sap:VirtualizedContainerService.HintSize="398.6666666666667,92" sap2010:WorkflowViewState.IdRef="Throw_2" />
+                              </ActivityAction>
+                            </Catch>
+                          </TryCatch.Catches>
+                        </TryCatch>
+                      </Sequence>
+                    </ui:CommentOut.Body>
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </ui:CommentOut>
+                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="450,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_3" Message="[&quot;Extracted Repo Key: &quot; + extractedRepoKey]" />
+                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="450,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_10" Message="[&quot;Extracted Report Type: &quot; + extractedReportType]" />
+                  <Assign sap:VirtualizedContainerService.HintSize="450,117.33333333333333" sap2010:WorkflowViewState.IdRef="Assign_1">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:String">[out_ExtractedRepoKey]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:String">[extractedRepoKey]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign sap:VirtualizedContainerService.HintSize="450,108" sap2010:WorkflowViewState.IdRef="Assign_2">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:String">[out_ExtractedReportType]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:String">[extractedReportType]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                </Sequence>
+              </ActivityAction>
+            </uix:NApplicationCard.Body>
+            <uix:NApplicationCard.OCREngine>
+              <ActivityFunc x:TypeArguments="sd:Image, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))">
+                <ActivityFunc.Argument>
+                  <DelegateInArgument x:TypeArguments="sd:Image" Name="Image" />
+                </ActivityFunc.Argument>
+              </ActivityFunc>
+            </uix:NApplicationCard.OCREngine>
+            <uix:NApplicationCard.TargetApp>
+              <uix:TargetApp Area="-1920, 0, 1920, 1032" BrowserType="Edge" ContentHash="Ax94hFgXnk2GsI-duUkzmA" IconBase64="iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAFiUAABYlAUlSJPAAAAHvSURBVDhPY2AgDjAysLDzCXjl3xEMrvslFNrwjd89+wojB48kukJsgAlEcGo7NgpHdfwXDKn7JRzZ9p9VUtUHXSE2wAgimHhF1ASD678Khdb/BhnCYxm2DioNNhwfYGJmYmTmt03YKBTZ+V8otP6XYFD1RyZuQWWoPNgCHIARrJmBR8mL2a/zv3hE00+Q7RyattVQBQRtB5nOkdG+9FpY+7q/DA4lf4W88q4zMLNyEbAZDMAKIuPy2r/8+Pf/0Yu3vwLrFv1lE1PyhEoj2c7IzMLAyMSCEICIMrAJKhy6+ODr/39//4PA3CUrd4AlGNFsZ+IQkBS0Lt4o7Fi/X8S58RifWfpCkDivRdoSTs9p/49eevxr8a7TH5nZ+NSYGMH+xnQ+l5JTunTslv9SESv/S4Qv/c+tH9kjEjT9C3/g1L9S8XP/8+m510CVYg04sIlCdhW7pSJW/RUPXvBLLHL5f5GQOX9EI+f943atus7AyMIFdjx2AAkQFgF5A8nQxT/FQxf/EQ2Z91s0ZM5vkYi5/9kktb2Q1eEAENP59KL6JKPX/hcNmv1DLHrZfx6rDKJTHAgwMrJyC4r4THwkHrn8r0jgtI+M3KLEpDgYgNjCLmsZKRG38T+nhmc5sjixgJGBgYmFzzx9GSMbjwgxNgMAU8STXkP/YDoAAAAASUVORK5CYII=" InformativeScreenshot="2091067686ecd2a097dad22593a804c2.jpg" Reference="36AnEsyVBUaLyN8dhOMJMw/whOcc_voOkCFVOrYw52XBw" Selector="&lt;html app='msedge.exe' htmlwindowname='*' title='Correspondence Retrieval Page' /&gt;" Url="[in_eCamsHCEURL+&quot;*&quot;]" Version="V2">
+                <uix:TargetApp.Arguments>
+                  <InArgument x:TypeArguments="x:String" />
+                </uix:TargetApp.Arguments>
+                <uix:TargetApp.WorkingDirectory>
+                  <InArgument x:TypeArguments="x:String" />
+                </uix:TargetApp.WorkingDirectory>
+              </uix:TargetApp>
+            </uix:NApplicationCard.TargetApp>
+          </uix:NApplicationCard>
+        </Sequence>
+      </uix:NCheckState.IfExists>
+      <uix:NCheckState.IfNotExists>
+        <Sequence DisplayName="Target does not appear" sap:VirtualizedContainerService.HintSize="552,351.3333333333333" sap2010:WorkflowViewState.IdRef="Sequence_4">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Error" Message="[&quot;Unable To Locate Repo Key - Extracting Repo Key&quot;]" />
+          <Throw Exception="[New SystemException(&quot;SE_Unable To Locate Repo Key&quot;)]" sap:VirtualizedContainerService.HintSize="416,114.66666666666667" sap2010:WorkflowViewState.IdRef="Throw_1" />
+        </Sequence>
+      </uix:NCheckState.IfNotExists>
+      <uix:NCheckState.Target>
+        <uix:TargetAnchorable BrowserURL="vaww.hce.fsc.va.gov/ecams/CNSIControlServlet" ContentHash="SsNV74SrNkO9N6KEXMNyrQ" DesignTimeRectangle="44, 520, 406, 28" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname='Images/Attachments Retrieval Page' parentid='complex' tableRow='1' tag='TABLE' /&gt;&lt;webctrl tableRow='1' tag='SPAN' aaname=' REPOSITORY KEY ' innertext=' REPOSITORY KEY*' visibleinnertext='REPOSITORY KEY*' /&gt;" Guid="3458ecb7-5d3b-4c53-a581-f2ada03dd1af" InformativeScreenshot="952aae309ec0858f6b67a4a928d6cd15.jpg" Reference="pUnYW1eZHU6vfxaReB-66g/NgwCNK85V0ujgIRiSfsEcg" ScopeSelectorArgument="&lt;html app='msedge.exe' htmlwindowname='*' title='Correspondence Retrieval Page' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="None" />
+      </uix:NCheckState.Target>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </uix:NCheckState>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="586,167.33333333333334" sap2010:WorkflowViewState.IdRef="LogMessage_6" Message="[&quot;Completed 'Extract Repo Key.xaml'&quot;]" />
+  </Sequence>
+</Activity>

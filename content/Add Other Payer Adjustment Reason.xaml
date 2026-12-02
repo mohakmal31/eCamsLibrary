@@ -1,0 +1,728 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Add_Other_Payer_Adjustment_Reason" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:sd2="clr-namespace:System.Data;assembly=Studio.Generated.TypedDataTable10" xmlns:sd3="clr-namespace:System.Data;assembly=Studio.Generated.TypedDataTable8" xmlns:sd4="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_PayerResponsibility" Type="InArgument(x:String)" />
+    <x:Property Name="in_CoInsurance" Type="InArgument(x:String)" />
+    <x:Property Name="in_CoPay" Type="InArgument(x:String)" />
+    <x:Property Name="in_Deductible" Type="InArgument(x:String)" />
+    <x:Property Name="in_HCEURL" Type="InArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>Add_Other_Payer_Adjustment_Reason_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.ExtractData</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+      <x:String>System.Numerics</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.CV</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataTable8</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataTable7</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataTable2</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataTable3</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataTable6</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataTable1</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataTable4</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataTable5</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataTable8</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataTable8</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataTable9</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataTable10</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataTable10</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <sap:WorkflowViewStateService.ViewState>
+    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+      <x:Boolean x:Key="ShouldCollapseAll">True</x:Boolean>
+    </scg:Dictionary>
+  </sap:WorkflowViewStateService.ViewState>
+  <Sequence DisplayName="Add_Other_Payer_Adjustment_Reason" sap:VirtualizedContainerService.HintSize="605.9999999999999,1341.3333333333333" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="518,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_1" Message="[&quot;Started 'Add Other Payer Adjustment Reason.xaml'&quot;]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:LogMessage>
+    <uix:NCheckState DisplayName="Check App State 'Other Payer Adjustment …'" HealingAgentBehavior="Disabled" sap:VirtualizedContainerService.HintSize="518,1094" sap2010:WorkflowViewState.IdRef="NCheckState_1" Timeout="60" Version="V5">
+      <uix:NCheckState.IfExists>
+        <Sequence DisplayName="Target appears" sap:VirtualizedContainerService.HintSize="484,661.3333333333334" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              <x:Boolean x:Key="IsPinned">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="450,57.333333333333336" sap2010:WorkflowViewState.IdRef="LogMessage_3" Message="[&quot;Found Other Payer Adjustment Window&quot;]" />
+          <uix:NApplicationCard AttachMode="ByInstance" CloseMode="[UiPath.UIAutomationNext.Enums.NAppCloseMode.Never]" DisplayName="Edge Other Payer Adjustment Reason" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="450,544" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" OpenMode="[UiPath.UIAutomationNext.Enums.NAppOpenMode.Never]" ScopeGuid="5c2b48f0-2a6e-412d-9c9a-140484122419" Version="V2">
+            <uix:NApplicationCard.Body>
+              <ActivityAction x:TypeArguments="x:Object">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                </ActivityAction.Argument>
+                <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="416,337.3333333333333" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <If Condition="[CDbl(in_Deductible) &gt; 0]" DisplayName="If Deductible Is &gt; 0" sap:VirtualizedContainerService.HintSize="382,57.333333333333336" sap2010:WorkflowViewState.IdRef="If_1">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <If.Then>
+                      <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="416,893.3333333333334" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                        <Sequence.Variables>
+                          <Variable x:TypeArguments="sd4:DataTable" Name="extractedDT" />
+                          <Variable x:TypeArguments="x:Int32" Default="0" Name="rowToEnterData" />
+                        </Sequence.Variables>
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="382,57.333333333333336" sap2010:WorkflowViewState.IdRef="LogMessage_10" Message="[&quot;Adding Data For Deductible&quot;]" />
+                        <uix:NExtractDataGeneric x:TypeArguments="sd2:DataTable10" ContinueOnError="True" DelayAfter="1" DelayBefore="1" DisplayName="Extract Table Data 'Other Payer Adjustment …(1)'" ExtractDataSettings="&lt;Table xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xmlns:xsd='http://www.w3.org/2001/XMLSchema' Type='Table' AddCvHeader='true' IsScrollEnabled='false'&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column-0' ReferenceIdx='0' Name='Column-0'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Claim Adjustment Group Code' ReferenceIdx='1' Name='Claim Adjustment Group Code'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Claim Adjustment Reason Code' ReferenceIdx='2' Name='Claim Adjustment Reason Code'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Amount' ReferenceIdx='3' Name='Amount'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Quantity' ReferenceIdx='4' Name='Quantity'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&lt;/Table&gt;" ExtractMetadata="&lt;extract-table get_columns_name='1' get_empty_columns='1' columns_name_source='Longest'&gt;&lt;column name='Column-0' attr='fulltext' /&gt;&lt;column name='Claim Adjustment Group Code' attr='fulltext' /&gt;&lt;column name='Claim Adjustment Reason Code' attr='fulltext' /&gt;&lt;column name='Amount' attr='fulltext' /&gt;&lt;column name='Quantity' attr='fulltext' /&gt;&lt;/extract-table&gt;" ExtractedData="[extractedDT]" HealingAgentBehavior="Disabled" sap:VirtualizedContainerService.HintSize="382,57.333333333333336" sap2010:WorkflowViewState.IdRef="NExtractDataGeneric`1_10" InteractionMode="DebuggerApi" LimitExtractionTo="None" MaximumResults="0" ScopeIdentifier="5c2b48f0-2a6e-412d-9c9a-140484122419" Version="V5">
+                          <uix:NExtractDataGeneric.Target>
+                            <uix:TargetAnchorable BrowserURL="https://vaww.hce-preprod.fsc.va.gov/ecams/CNSIControlServlet#" ContentHash="1XDAWvNcX0mrLutnXZfO8w" DesignTimeRectangle="37, 194, 1846, 88" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl css-selector='body&amp;gt;div&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;form&amp;gt;div&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;div&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;table' tableRow='1' tag='TABLE' /&gt;" Guid="14780a9b-2016-4e43-a676-eac7f5a5c01f" InformativeScreenshot="f196413356cf472fbb8ee01f3e3c82c0.jpg" Reference="36AnEsyVBUaLyN8dhOMJMw/LGqnD1sokUyNGzATrrt0xw" ScopeSelectorArgument="&lt;html app='msedge.exe' htmlwindowname='7' title='Other Payer Adjustment Reason' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="[UiPath.UIAutomationNext.Enums.NWaitForReady.Complete]" />
+                          </uix:NExtractDataGeneric.Target>
+                        </uix:NExtractDataGeneric>
+                        <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="382,57.333333333333336" sap2010:WorkflowViewState.IdRef="CommentOut_3">
+                          <ui:CommentOut.Body>
+                            <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="416,190" sap2010:WorkflowViewState.IdRef="Sequence_13">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <uix:NExtractDataGeneric x:TypeArguments="sd3:DataTable8" ContinueOnError="True" DisplayName="Extract Table Data 'Other Payer Adjustment …'" ExtractDataSettings="&lt;Table xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xmlns:xsd='http://www.w3.org/2001/XMLSchema' Type='Table' AddCvHeader='true' IsScrollEnabled='false'&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column-0' ReferenceIdx='0' Name='Column-0' IsDeleted='true'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column-1' ReferenceIdx='1' Name='Column-1' IsDeleted='true'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column-2' ReferenceIdx='2' Name='Column-2' IsDeleted='true'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column-3' ReferenceIdx='3' Name='Column-3' IsDeleted='true'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column-4' ReferenceIdx='4' Name='Column-4' IsDeleted='true'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column-5' ReferenceIdx='5' Name='Column-5'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column-6' ReferenceIdx='6' Name='Column-6'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column-7' ReferenceIdx='7' Name='Column-7'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column-8' ReferenceIdx='8' Name='Column-8'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column-9' ReferenceIdx='9' Name='Column-9' IsDeleted='true'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column-10' ReferenceIdx='10' Name='Column-10' IsDeleted='true'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column-11' ReferenceIdx='11' Name='Column-11' IsDeleted='true'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column-12' ReferenceIdx='12' Name='Column-12' IsDeleted='true'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column-13' ReferenceIdx='13' Name='Column-13' IsDeleted='true'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&lt;/Table&gt;" ExtractMetadata="&lt;extract-table get_columns_name='1' get_empty_columns='1' columns_name_source='Longest'&gt;&lt;column name='Column-0' attr='fulltext' name2='Column-0 Src' attr2='src' name3='Column-0 Alt Text' attr3='alt' name4='Column-0 Url' attr4='href' /&gt;&lt;column name='Column-1' attr='fulltext' name2='Column-1 Src' attr2='src' name3='Column-1 Alt Text' attr3='alt' name4='Column-1 Url' attr4='href' /&gt;&lt;column name='Column-2' attr='fulltext' name2='Column-2 Src' attr2='src' name3='Column-2 Alt Text' attr3='alt' name4='Column-2 Url' attr4='href' /&gt;&lt;column name='Column-3' attr='fulltext' name2='Column-3 Src' attr2='src' name3='Column-3 Alt Text' attr3='alt' name4='Column-3 Url' attr4='href' /&gt;&lt;column name='Column-4' attr='fulltext' /&gt;&lt;column name='Column-5' attr='fulltext' /&gt;&lt;column name='Column-6' attr='fulltext' /&gt;&lt;column name='Column-7' attr='fulltext' /&gt;&lt;column name='Column-8' attr='fulltext' /&gt;&lt;column name='Column-9' attr='fulltext' /&gt;&lt;column name='Column-10' attr='fulltext' /&gt;&lt;column name='Column-11' attr='fulltext' /&gt;&lt;column name='Column-12' attr='fulltext' /&gt;&lt;column name='Column-13' attr='fulltext' /&gt;&lt;column name='Column-14' attr='fulltext' /&gt;&lt;column name='Column-15' attr='fulltext' /&gt;&lt;column name='Column-16' attr='fulltext' /&gt;&lt;column name='Column-17' attr='fulltext' name2='Column-17 Src' attr2='src' name3='Column-17 Alt Text' attr3='alt' name4='Column-17 Url' attr4='href' /&gt;&lt;column name='Column-18' attr='fulltext' /&gt;&lt;column name='Column-19' attr='fulltext' /&gt;&lt;column name='Column-20' attr='fulltext' /&gt;&lt;column name='Column-21' attr='fulltext' /&gt;&lt;column name='Column-22' attr='fulltext' /&gt;&lt;column name='Column-23' attr='fulltext' /&gt;&lt;column name='Column-24' attr='fulltext' name2='Column-24 Src' attr2='src' name3='Column-24 Alt Text' attr3='alt' name4='Column-24 Url' attr4='href' /&gt;&lt;column name='Column-25' attr='fulltext' /&gt;&lt;column name='Column-26' attr='fulltext' /&gt;&lt;column name='Column-27' attr='fulltext' /&gt;&lt;column name='Column-28' attr='fulltext' /&gt;&lt;column name='Column-29' attr='fulltext' /&gt;&lt;column name='Column-30' attr='fulltext' /&gt;&lt;column name='Column-31' attr='fulltext' name2='Column-31 Src' attr2='src' name3='Column-31 Alt Text' attr3='alt' name4='Column-31 Url' attr4='href' /&gt;&lt;column name='Column-32' attr='fulltext' /&gt;&lt;column name='Column-33' attr='fulltext' /&gt;&lt;column name='Column-34' attr='fulltext' /&gt;&lt;column name='Column-35' attr='fulltext' /&gt;&lt;column name='Column-36' attr='fulltext' /&gt;&lt;column name='Column-37' attr='fulltext' /&gt;&lt;column name='Column-38' attr='fulltext' name2='Column-38 Src' attr2='src' name3='Column-38 Alt Text' attr3='alt' name4='Column-38 Url' attr4='href' /&gt;&lt;column name='Column-39' attr='fulltext' /&gt;&lt;column name='Column-40' attr='fulltext' /&gt;&lt;column name='Column-41' attr='fulltext' /&gt;&lt;column name='Column-42' attr='fulltext' /&gt;&lt;column name='Column-43' attr='fulltext' /&gt;&lt;column name='Column-44' attr='fulltext' /&gt;&lt;column name='Column-45' attr='fulltext' name2='Column-45 Src' attr2='src' name3='Column-45 Alt Text' attr3='alt' name4='Column-45 Url' attr4='href' /&gt;&lt;column name='Column-46' attr='fulltext' /&gt;&lt;column name='Column-47' attr='fulltext' /&gt;&lt;column name='Column-48' attr='fulltext' /&gt;&lt;column name='Column-49' attr='fulltext' /&gt;&lt;column name='Column-50' attr='fulltext' /&gt;&lt;column name='Column-51' attr='fulltext' /&gt;&lt;column name='Column-52' attr='fulltext' name2='Column-52 Src' attr2='src' name3='Column-52 Alt Text' attr3='alt' name4='Column-52 Url' attr4='href' /&gt;&lt;column name='Column-53' attr='fulltext' /&gt;&lt;column name='Column-54' attr='fulltext' /&gt;&lt;column name='Column-55' attr='fulltext' /&gt;&lt;column name='Column-56' attr='fulltext' /&gt;&lt;column name='Column-57' attr='fulltext' /&gt;&lt;column name='Column-58' attr='fulltext' /&gt;&lt;column name='Column-59' attr='fulltext' name2='Column-59 Src' attr2='src' name3='Column-59 Alt Text' attr3='alt' name4='Column-59 Url' attr4='href' /&gt;&lt;column name='Column-60' attr='fulltext' /&gt;&lt;column name='Column-61' attr='fulltext' /&gt;&lt;column name='Column-62' attr='fulltext' /&gt;&lt;column name='Column-63' attr='fulltext' /&gt;&lt;column name='Column-64' attr='fulltext' /&gt;&lt;column name='Column-65' attr='fulltext' /&gt;&lt;column name='Column-66' attr='fulltext' name2='Column-66 Src' attr2='src' name3='Column-66 Alt Text' attr3='alt' name4='Column-66 Url' attr4='href' /&gt;&lt;column name='Column-67' attr='fulltext' /&gt;&lt;column name='Column-68' attr='fulltext' /&gt;&lt;column name='Column-69' attr='fulltext' /&gt;&lt;column name='Column-70' attr='fulltext' /&gt;&lt;column name='Column-71' attr='fulltext' /&gt;&lt;column name='Column-72' attr='fulltext' /&gt;&lt;column name='Column-73' attr='fulltext' name2='Column-73 Src' attr2='src' name3='Column-73 Alt Text' attr3='alt' name4='Column-73 Url' attr4='href' /&gt;&lt;column name='Column-74' attr='fulltext' /&gt;&lt;column name='Column-75' attr='fulltext' /&gt;&lt;column name='Column-76' attr='fulltext' /&gt;&lt;column name='Column-77' attr='fulltext' /&gt;&lt;column name='Column-78' attr='fulltext' /&gt;&lt;column name='Column-79' attr='fulltext' /&gt;&lt;column name='Column-80' attr='fulltext' name2='Column-80 Src' attr2='src' name3='Column-80 Alt Text' attr3='alt' name4='Column-80 Url' attr4='href' /&gt;&lt;column name='Column-81' attr='fulltext' /&gt;&lt;column name='Column-82' attr='fulltext' /&gt;&lt;column name='Column-83' attr='fulltext' /&gt;&lt;column name='Column-84' attr='fulltext' /&gt;&lt;column name='Column-85' attr='fulltext' /&gt;&lt;column name='Column-86' attr='fulltext' /&gt;&lt;column name='Column-87' attr='fulltext' name2='Column-87 Src' attr2='src' name3='Column-87 Alt Text' attr3='alt' name4='Column-87 Url' attr4='href' /&gt;&lt;column name='Column-88' attr='fulltext' /&gt;&lt;column name='Column-89' attr='fulltext' /&gt;&lt;column name='Column-90' attr='fulltext' /&gt;&lt;column name='Column-91' attr='fulltext' /&gt;&lt;column name='Column-92' attr='fulltext' /&gt;&lt;column name='Column-93' attr='fulltext' /&gt;&lt;/extract-table&gt;" ExtractedData="[extractedDT]" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="382,130" sap2010:WorkflowViewState.IdRef="NExtractDataGeneric`1_1" LimitExtractionTo="None" MaximumResults="0" ScopeIdentifier="5c2b48f0-2a6e-412d-9c9a-140484122419" Version="V5">
+                                <uix:NExtractDataGeneric.Target>
+                                  <uix:TargetAnchorable BrowserURL="https://vaww.hce-preprod.fsc.va.gov/ecams/CNSIControlServlet" DesignTimeRectangle="24, 147, 1856, 494" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aria-role='presentation' tableRow='2' tag='TABLE' /&gt;" Guid="81a667be-17c5-4ef9-b0b1-1f359b5ab957" InformativeScreenshot="7b856d0009835ca9a0fb949dac80d11a.jpg" ScopeSelectorArgument="&lt;html app='msedge.exe' htmlwindowname='25' title='Other Payers' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                                </uix:NExtractDataGeneric.Target>
+                              </uix:NExtractDataGeneric>
+                            </Sequence>
+                          </ui:CommentOut.Body>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </ui:CommentOut>
+                        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="382,57.333333333333336" sap2010:WorkflowViewState.IdRef="LogMessage_4" Message="[&quot;Current Table Row Count: &quot; + extractedDT.RowCount.ToString]" />
+                        <Assign sap:VirtualizedContainerService.HintSize="382,57.333333333333336" sap2010:WorkflowViewState.IdRef="Assign_1">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:Int32">[rowToEnterData]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:Int32">[extractedDT.RowCount+1]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <uix:NSelectItem DelayAfter="1" DelayBefore="1" DisplayName="Select Item '-- Please Select --'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="382,192" sap2010:WorkflowViewState.IdRef="NSelectItem_1" Item="PR-Patient Responsibility" ScopeIdentifier="5c2b48f0-2a6e-412d-9c9a-140484122419" Version="V5">
+                          <uix:NSelectItem.Items>
+                            <scg:List x:TypeArguments="x:String" Capacity="6">
+                              <x:String>-- Please Select --</x:String>
+                              <x:String>CO-Contractual Obligations</x:String>
+                              <x:String>CR-Correction and Reversals</x:String>
+                              <x:String>OA-Other adjustments</x:String>
+                              <x:String>PI-Payer Initiated Reductions</x:String>
+                              <x:String>PR-Patient Responsibility</x:String>
+                            </scg:List>
+                          </uix:NSelectItem.Items>
+                          <uix:NSelectItem.Target>
+                            <uix:TargetAnchorable BrowserURL="vaww.hce-preprod.fsc.va.gov/ecams/CNSIControlServlet" DesignTimeRectangle="101, 219, 215, 25" ElementType="DropDown" ElementVisibilityArgument="Interactive" FullSelectorArgument="[string.Format(&quot;&lt;webctrl css-selector='body&amp;gt;div&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;form&amp;gt;div&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;div&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;table' tableRow='1' tag='TABLE' /&gt;&lt;webctrl id='ncmb_a:dbZzCLAIM_ADD_CODE-NEW_ADJUSTMENT_GROUP_LKPCD' tableRow='{0}' tag='SELECT' /&gt;&quot;, rowToEnterData)]" Guid="c7e81dc0-7024-4b2f-8d33-aa132b1435cc" InformativeScreenshot="47b9aace17bf62b4f3349d834a2938d8.jpg" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Other Payer Adjustment Reason' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="[UiPath.UIAutomationNext.Enums.NWaitForReady.Complete]" />
+                          </uix:NSelectItem.Target>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </uix:NSelectItem>
+                        <uix:NSelectItem DelayAfter="1" DelayBefore="1" DisplayName="Select Item '1-Deductible Amount'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="382,192" sap2010:WorkflowViewState.IdRef="NSelectItem_2" Item="1-Deductible Amount" ScopeIdentifier="5c2b48f0-2a6e-412d-9c9a-140484122419" Version="V5">
+                          <uix:NSelectItem.Items>
+                            <scg:List x:TypeArguments="x:String" Capacity="50">
+                              <x:String>-- Please Select --</x:String>
+                              <x:String>1-Deductible Amount</x:String>
+                              <x:String>10-The diagnosis is inconsistent with the patient's gender. Usage: Refer to the 835 Healthcare Policy Identification Segment (loop 2110 Service Payment Information REF), if present.</x:String>
+                              <x:String>100-Payment made to patient/insured/responsible party.</x:String>
+                              <x:String>101-Predetermination: anticipated payment upon completion of services or claim adjudication.</x:String>
+                              <x:String>102-Major Medical Adjustment.</x:String>
+                              <x:String>103-Provider promotional discount (e.g., Senior citizen discount).</x:String>
+                              <x:String>104-Managed care withholding.</x:String>
+                              <x:String>105-Tax withholding.</x:String>
+                              <x:String>106-Patient payment option/election not in effect.</x:String>
+                              <x:String>107-The related or qualifying claim/service was not identified on this claim. Usage: Refer to the 835 Healthcare Policy Identification Segment (loop 2110 Service Payment Information REF), if present.</x:String>
+                              <x:String>108-Rent/purchase guidelines were not met. Usage: Refer to the 835 Healthcare Policy Identification Segment (loop 2110 Service Payment Information REF), if present.</x:String>
+                              <x:String>109-Claim/service not covered by this payer/contractor. You must send the claim/service to the correct payer/contractor.</x:String>
+                              <x:String>11-The diagnosis is inconsistent with the procedure. Usage: Refer to the 835 Healthcare Policy Identification Segment (loop 2110 Service Payment Information REF), if present.</x:String>
+                              <x:String>110-Billing date predates service date.</x:String>
+                              <x:String>111-Not covered unless the provider accepts assignment.</x:String>
+                              <x:String>112-Service not furnished directly to the patient and/or not documented.</x:String>
+                              <x:String>114-Procedure/product not approved by the Food and Drug Administration.</x:String>
+                              <x:String>115-Procedure postponed, canceled, or delayed.</x:String>
+                              <x:String>116-The advance indemnification notice signed by the patient did not comply with requirements.</x:String>
+                              <x:String>117-Transportation is only covered to the closest facility that can provide the necessary care.</x:String>
+                              <x:String>118-ESRD network support adjustment.</x:String>
+                              <x:String>119-Benefit maximum for this time period or occurrence has been reached.</x:String>
+                              <x:String>12-The diagnosis is inconsistent with the provider type. Usage: Refer to the 835 Healthcare Policy Identification Segment (loop 2110 Service Payment Information REF), if present.</x:String>
+                              <x:String>121-Indemnification adjustment - compensation for outstanding member responsibility.</x:String>
+                              <x:String>122-Psychiatric reduction.</x:String>
+                              <x:String>128-Newborn's services are covered in the mother's Allowance.</x:String>
+                              <x:String>129-Prior processing information appears incorrect. At least one Remark Code must be provided (may be comprised of either the NCPDP Reject Reason Code, or Remittance Advice Remark Code that is not an</x:String>
+                              <x:String>13-The date of death precedes the date of service.</x:String>
+                              <x:String>130-Claim submission fee.</x:String>
+                              <x:String>131-Claim specific negotiated discount.</x:String>
+                              <x:String>132-Prearranged demonstration project adjustment.</x:String>
+                              <x:String>133-The disposition of this service line is pending further review. (Use only with Group Code OA). Usage: Use of this code requires a reversal and correction when the service line is finalized (use on</x:String>
+                              <x:String>134-Technical fees removed from charges.</x:String>
+                              <x:String>135-Interim bills cannot be processed.</x:String>
+                              <x:String>136-Failure to follow prior payer's coverage rules. (Use only with Group Code OA)</x:String>
+                              <x:String>137-Regulatory Surcharges, Assessments, Allowances or Health Related Taxes.</x:String>
+                              <x:String>139-Contracted funding agreement - Subscriber is employed by the provider of services. Use only with Group Code CO.</x:String>
+                              <x:String>14-The date of birth follows the date of service.</x:String>
+                              <x:String>140-Patient/Insured health identification number and name do not match.</x:String>
+                              <x:String>142-Monthly Medicaid patient liability amount.</x:String>
+                              <x:String>143-Portion of payment deferred.</x:String>
+                              <x:String>144-Incentive adjustment, e.g. preferred product/service.</x:String>
+                              <x:String>146-Diagnosis was invalid for the date(s) of service reported.</x:String>
+                              <x:String>147-Provider contracted/negotiated rate expired or not on file.</x:String>
+                              <x:String>148-Information from another provider was not provided or was insufficient/incomplete. At least one Remark Code must be provided (may be comprised of either the NCPDP Reject Reason Code, or Remittance</x:String>
+                              <x:String>149-Lifetime benefit maximum has been reached for this service/benefit category.</x:String>
+                              <x:String>150-Payer deems the information submitted does not support this level of service.</x:String>
+                              <x:String>151-Payment adjusted because the payer deems the information submitted does not support this many/frequency of services.</x:String>
+                              <x:String>152-Payer deems the information submitted does not support this length of service. Usage: Refer to the 835 Healthcare Policy Identification Segment (loop 2110 Service Payment Information REF), if pres</x:String>
+                            </scg:List>
+                          </uix:NSelectItem.Items>
+                          <uix:NSelectItem.Target>
+                            <uix:TargetAnchorable BrowserURL="vaww.hce-preprod.fsc.va.gov/ecams/CNSIControlServlet" DesignTimeRectangle="398, 219, 215, 25" ElementType="DropDown" ElementVisibilityArgument="Interactive" FullSelectorArgument="[string.Format(&quot;&lt;webctrl css-selector='body&amp;gt;div&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;form&amp;gt;div&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;div&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;table' tableRow='1' tag='TABLE' /&gt;&lt;webctrl id='ncmb_a:dbZzCLAIM_ADD_CODE-NEW_ADJUSTMENT_REASON_CODE' tableRow='{0}' tag='SELECT' colName='Claim Adjustment Reason Code' /&gt;&quot;, rowToEnterData)]" Guid="6fabb4d0-67a9-4d28-87c2-390aa00cfed0" InformativeScreenshot="acb94b53ff5e15a4709194a11fb49f53.jpg" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Other Payer Adjustment Reason' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="[UiPath.UIAutomationNext.Enums.NWaitForReady.Complete]" />
+                          </uix:NSelectItem.Target>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </uix:NSelectItem>
+                        <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" ClipboardMode="Never" DelayAfter="1" DelayBefore="1" DisplayName="Type Into 'INPUT'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="382,57.333333333333336" sap2010:WorkflowViewState.IdRef="NTypeInto_5" InteractionMode="DebuggerApi" ScopeIdentifier="5c2b48f0-2a6e-412d-9c9a-140484122419" Text="[in_Deductible]" Version="V5">
+                          <uix:NTypeInto.Target>
+                            <uix:TargetAnchorable BrowserURL="vaww.hce-preprod.fsc.va.gov/ecams/CNSIControlServlet" DesignTimeRectangle="1291, 219, 215, 26" ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="[string.Format(&quot;&lt;webctrl css-selector='body&amp;gt;div&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;form&amp;gt;div&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;div&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;table' tableRow='1' tag='TABLE' /&gt;&lt;webctrl tableRow='{0}' tag='INPUT' type='Text' colName='Amount' /&gt;&quot;, rowToEnterData)]" Guid="ff075ce2-e65e-43ba-8cca-2d7572166d41" InformativeScreenshot="90c57edab34502c43eae0e7763fb5358.jpg" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Other Payer Adjustment Reason' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="[UiPath.UIAutomationNext.Enums.NWaitForReady.Complete]" />
+                          </uix:NTypeInto.Target>
+                          <uix:NTypeInto.VerifyOptions>
+                            <uix:VerifyExecutionTypeIntoOptions Mode="Appears">
+                              <uix:VerifyExecutionTypeIntoOptions.Retry>
+                                <InArgument x:TypeArguments="x:Boolean" />
+                              </uix:VerifyExecutionTypeIntoOptions.Retry>
+                              <uix:VerifyExecutionTypeIntoOptions.Timeout>
+                                <InArgument x:TypeArguments="x:Double" />
+                              </uix:VerifyExecutionTypeIntoOptions.Timeout>
+                            </uix:VerifyExecutionTypeIntoOptions>
+                          </uix:NTypeInto.VerifyOptions>
+                        </uix:NTypeInto>
+                        <uix:NKeyboardShortcuts ActivateBefore="True" ClickBeforeMode="None" DelayAfter="1" DelayBefore="1" DisplayName="Keyboard Shortcuts" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="382,57.333333333333336" sap2010:WorkflowViewState.IdRef="NKeyboardShortcuts_1" InteractionMode="HardwareEvents" ScopeIdentifier="5c2b48f0-2a6e-412d-9c9a-140484122419" Shortcuts="[d(hk)][k(Tab)][u(hk)]" Version="V5" />
+                        <uix:NClick ActivateBefore="True" ClickType="Single" DelayAfter="1" DelayBefore="1" DisplayName="Click 'Save'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="382,48" sap2010:WorkflowViewState.IdRef="NClick_1" InteractionMode="DebuggerApi" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="5c2b48f0-2a6e-412d-9c9a-140484122419" Version="V5">
+                          <uix:NClick.Target>
+                            <uix:TargetAnchorable BrowserURL="vaww.hce-preprod.fsc.va.gov/ecams/CNSIControlServlet" ContentHash="I1FybqUOaUav5e39L0PgvA" DesignTimeRectangle="1763, 263, 56, 24" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl parentid='frmClaimOtherPayersAdjReasonCode' tableRow='5' tag='TABLE' /&gt;&lt;webctrl id='btnSave' tableRow='1' tag='BUTTON' aaname='Save' parentid='frmClaimOtherPayersAdjReasonCode' tableCol='1' /&gt;" Guid="12093243-09a1-45b3-bb0c-4381a1bf6a92" InformativeScreenshot="6a8579665a6f2bddbf8612f0f400af37.jpg" Reference="36AnEsyVBUaLyN8dhOMJMw/c331VxP0-Eqbm7a7KvQMQA" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Other Payer Adjustment Reason' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="[UiPath.UIAutomationNext.Enums.NWaitForReady.Complete]" />
+                          </uix:NClick.Target>
+                        </uix:NClick>
+                      </Sequence>
+                    </If.Then>
+                    <If.Else>
+                      <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,25.333333333333332" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="382,167.33333333333334" sap2010:WorkflowViewState.IdRef="LogMessage_7" Message="[&quot;No Need To Log Deductible&quot;]" />
+                      </Sequence>
+                    </If.Else>
+                  </If>
+                  <If Condition="[CDbl(in_CoInsurance) &gt; 0]" DisplayName="If Co Insurance Is &gt; 0" sap:VirtualizedContainerService.HintSize="382,57.333333333333336" sap2010:WorkflowViewState.IdRef="If_2">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <If.Then>
+                      <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="416,835.3333333333334" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                        <Sequence.Variables>
+                          <Variable x:TypeArguments="sd4:DataTable" Name="extractedDT" />
+                          <Variable x:TypeArguments="x:Int32" Default="0" Name="rowToEnterData" />
+                        </Sequence.Variables>
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="382,57.333333333333336" sap2010:WorkflowViewState.IdRef="LogMessage_11" Message="[&quot;Adding Data For Co Insurance&quot;]" />
+                        <uix:NExtractDataGeneric x:TypeArguments="sd2:DataTable10" ContinueOnError="True" DelayAfter="1" DelayBefore="1" DisplayName="Extract Table Data 'Other Payer Adjustment …(1)'" ExtractDataSettings="&lt;Table xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xmlns:xsd='http://www.w3.org/2001/XMLSchema' Type='Table' AddCvHeader='true' IsScrollEnabled='false'&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column-0' ReferenceIdx='0' Name='Column-0'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Claim Adjustment Group Code' ReferenceIdx='1' Name='Claim Adjustment Group Code'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Claim Adjustment Reason Code' ReferenceIdx='2' Name='Claim Adjustment Reason Code'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Amount' ReferenceIdx='3' Name='Amount'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Quantity' ReferenceIdx='4' Name='Quantity'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&lt;/Table&gt;" ExtractMetadata="&lt;extract-table get_columns_name='1' get_empty_columns='1' columns_name_source='Longest'&gt;&lt;column name='Column-0' attr='fulltext' /&gt;&lt;column name='Claim Adjustment Group Code' attr='fulltext' /&gt;&lt;column name='Claim Adjustment Reason Code' attr='fulltext' /&gt;&lt;column name='Amount' attr='fulltext' /&gt;&lt;column name='Quantity' attr='fulltext' /&gt;&lt;/extract-table&gt;" ExtractedData="[extractedDT]" HealingAgentBehavior="Disabled" sap:VirtualizedContainerService.HintSize="382,57.333333333333336" sap2010:WorkflowViewState.IdRef="NExtractDataGeneric`1_11" InteractionMode="DebuggerApi" LimitExtractionTo="None" MaximumResults="0" ScopeIdentifier="5c2b48f0-2a6e-412d-9c9a-140484122419" Version="V5">
+                          <uix:NExtractDataGeneric.Target>
+                            <uix:TargetAnchorable BrowserURL="https://vaww.hce-preprod.fsc.va.gov/ecams/CNSIControlServlet#" ContentHash="1XDAWvNcX0mrLutnXZfO8w" DesignTimeRectangle="37, 194, 1846, 88" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl css-selector='body&amp;gt;div&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;form&amp;gt;div&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;div&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;table' tableRow='1' tag='TABLE' /&gt;" Guid="14780a9b-2016-4e43-a676-eac7f5a5c01f" InformativeScreenshot="f196413356cf472fbb8ee01f3e3c82c0.jpg" Reference="36AnEsyVBUaLyN8dhOMJMw/LGqnD1sokUyNGzATrrt0xw" ScopeSelectorArgument="&lt;html app='msedge.exe' htmlwindowname='7' title='Other Payer Adjustment Reason' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="[UiPath.UIAutomationNext.Enums.NWaitForReady.Complete]" />
+                          </uix:NExtractDataGeneric.Target>
+                        </uix:NExtractDataGeneric>
+                        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="382,57.333333333333336" sap2010:WorkflowViewState.IdRef="LogMessage_5" Message="[&quot;Current Table Row Count: &quot; + extractedDT.RowCount.ToString]" />
+                        <Assign sap:VirtualizedContainerService.HintSize="382,57.333333333333336" sap2010:WorkflowViewState.IdRef="Assign_5">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:Int32">[rowToEnterData]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:Int32">[extractedDT.RowCount+1]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <uix:NSelectItem DelayAfter="1" DelayBefore="1" DisplayName="Select Item '-- Please Select --'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="382,57.333333333333336" sap2010:WorkflowViewState.IdRef="NSelectItem_3" Item="PR-Patient Responsibility" ScopeIdentifier="5c2b48f0-2a6e-412d-9c9a-140484122419" Version="V5">
+                          <uix:NSelectItem.Items>
+                            <scg:List x:TypeArguments="x:String" Capacity="6">
+                              <x:String>-- Please Select --</x:String>
+                              <x:String>CO-Contractual Obligations</x:String>
+                              <x:String>CR-Correction and Reversals</x:String>
+                              <x:String>OA-Other adjustments</x:String>
+                              <x:String>PI-Payer Initiated Reductions</x:String>
+                              <x:String>PR-Patient Responsibility</x:String>
+                            </scg:List>
+                          </uix:NSelectItem.Items>
+                          <uix:NSelectItem.Target>
+                            <uix:TargetAnchorable BrowserURL="vaww.hce-preprod.fsc.va.gov/ecams/CNSIControlServlet" DesignTimeRectangle="101, 219, 215, 25" ElementType="DropDown" ElementVisibilityArgument="Interactive" FullSelectorArgument="[string.Format(&quot;&lt;webctrl css-selector='body&amp;gt;div&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;form&amp;gt;div&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;div&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;table' tableRow='1' tag='TABLE' /&gt;&lt;webctrl id='ncmb_a:dbZzCLAIM_ADD_CODE-NEW_ADJUSTMENT_GROUP_LKPCD' tableRow='{0}' tag='SELECT' /&gt;&quot;, rowToEnterData)]" Guid="c7e81dc0-7024-4b2f-8d33-aa132b1435cc" InformativeScreenshot="47b9aace17bf62b4f3349d834a2938d8.jpg" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Other Payer Adjustment Reason' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="[UiPath.UIAutomationNext.Enums.NWaitForReady.Complete]" />
+                          </uix:NSelectItem.Target>
+                        </uix:NSelectItem>
+                        <uix:NSelectItem DelayAfter="1" DelayBefore="1" DisplayName="Select Item '-- Please Select --(1)'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="382,192" sap2010:WorkflowViewState.IdRef="NSelectItem_4" Item="2-Coinsurance Amount" ScopeIdentifier="5c2b48f0-2a6e-412d-9c9a-140484122419" Version="V5">
+                          <uix:NSelectItem.Items>
+                            <scg:List x:TypeArguments="x:String" Capacity="50">
+                              <x:String>176-Prescription is not current.</x:String>
+                              <x:String>177-Patient has not met the required eligibility requirements.</x:String>
+                              <x:String>178-Patient has not met the required spend down requirements.</x:String>
+                              <x:String>179-Patient has not met the required waiting requirements. Usage: Refer to the 835 Healthcare Policy Identification Segment (loop 2110 Service Payment Information REF), if present.</x:String>
+                              <x:String>18-Exact duplicate claim/service (Use only with Group Code OA except where state workers' compensation regulations requires CO)</x:String>
+                              <x:String>180-Patient has not met the required residency requirements.</x:String>
+                              <x:String>181-Procedure code was invalid on the date of service.</x:String>
+                              <x:String>182-Procedure modifier was invalid on the date of service.</x:String>
+                              <x:String>183-The referring provider is not eligible to refer the service billed. Usage: Refer to the 835 Healthcare Policy Identification Segment (loop 2110 Service Payment Information REF), if present.</x:String>
+                              <x:String>184-The prescribing/ordering provider is not eligible to prescribe/order the service billed. Usage: Refer to the 835 Healthcare Policy Identification Segment (loop 2110 Service Payment Information REF</x:String>
+                              <x:String>185-The rendering provider is not eligible to perform the service billed. Usage: Refer to the 835 Healthcare Policy Identification Segment (loop 2110 Service Payment Information REF), if present.</x:String>
+                              <x:String>186-Level of care change adjustment.</x:String>
+                              <x:String>187-Consumer Spending Account payments (includes but is not limited to Flexible Spending Account, Health Savings Account, Health Reimbursement Account, etc.)</x:String>
+                              <x:String>188-This product/procedure is only covered when used according to FDA recommendations.</x:String>
+                              <x:String>189-'Not otherwise classified' or 'unlisted' procedure code (CPT/HCPCS) was billed when there is a specific procedure code for this procedure/service</x:String>
+                              <x:String>19-This is a work-related injury/illness and thus the liability of the Worker's Compensation Carrier.</x:String>
+                              <x:String>190-Payment is included in the allowance for a Skilled Nursing Facility (SNF) qualified stay.</x:String>
+                              <x:String>192-Non standard adjustment code from paper remittance. Usage: This code is to be used by providers/payers providing Coordination of Benefits information to another payer in the 837 transaction only.</x:String>
+                              <x:String>193-Original payment decision is being maintained. Upon review, it was determined that this claim was processed properly.</x:String>
+                              <x:String>194-Anesthesia performed by the operating physician, the assistant surgeon or the attending physician.</x:String>
+                              <x:String>195-Refund issued to an erroneous priority payer for this claim/service.</x:String>
+                              <x:String>197-Precertification/authorization/notification/pre-treatment absent.</x:String>
+                              <x:String>198-Precertification/notification/authorization/pre-treatment exceeded.</x:String>
+                              <x:String>199-Revenue code and Procedure code do not match.</x:String>
+                              <x:String>2-Coinsurance Amount</x:String>
+                              <x:String>20-This injury/illness is covered by the liability carrier.</x:String>
+                              <x:String>200-Expenses incurred during lapse in coverage</x:String>
+                              <x:String>201-Patient is responsible for amount of this claim/service through 'set aside arrangement' or other agreement. (Use only with Group Code PR) At least one Remark Code must be provided (may be compris</x:String>
+                              <x:String>202-Non-covered personal comfort or convenience services.</x:String>
+                              <x:String>203-Discontinued or reduced service.</x:String>
+                              <x:String>204-This service/equipment/drug is not covered under the patientâ??s current benefit plan</x:String>
+                              <x:String>205-Pharmacy discount card processing fee</x:String>
+                              <x:String>206-National Provider Identifier - missing.</x:String>
+                              <x:String>207-National Provider identifier - Invalid format</x:String>
+                              <x:String>208-National Provider Identifier - Not matched.</x:String>
+                              <x:String>209-Per regulatory or other agreement. The provider cannot collect this amount from the patient. However, this amount may be billed to subsequent payer. Refund to patient if collected. (Use only with</x:String>
+                              <x:String>21-This injury/illness is the liability of the no-fault carrier.</x:String>
+                              <x:String>210-Payment adjusted because pre-certification/authorization not received in a timely fashion</x:String>
+                              <x:String>211-National Drug Codes (NDC) not eligible for rebate, are not covered.</x:String>
+                              <x:String>212-Administrative surcharges are not covered</x:String>
+                              <x:String>213-Non-compliance with the physician self referral prohibition legislation or payer policy.</x:String>
+                              <x:String>215-Based on subrogation of a third party settlement</x:String>
+                              <x:String>216-Based on the findings of a review organization</x:String>
+                              <x:String>219-Based on extent of injury. Usage: If adjustment is at the Claim Level, the payer must send and the provider should refer to the 835 Insurance Policy Number Segment (Loop 2100 Other Claim Related I</x:String>
+                              <x:String>22-This care may be covered by another payer per coordination of benefits.</x:String>
+                              <x:String>222-Exceeds the contracted maximum number of hours/days/units by this provider for this period. This is not patient specific. Usage: Refer to the 835 Healthcare Policy Identification Segment (loop 211</x:String>
+                              <x:String>223-Adjustment code for mandated federal, state or local law/regulation that is not already covered by another code and is mandated before a new code can be created.</x:String>
+                              <x:String>224-Patient identification compromised by identity theft. Identity verification required for processing this and future claims.</x:String>
+                              <x:String>225-Penalty or Interest Payment by Payer (Only used for plan to plan encounter reporting within the 837)</x:String>
+                              <x:String>226-Information requested from the Billing/Rendering Provider was not provided or not provided timely or was insufficient/incomplete. At least one Remark Code must be provided (may be comprised of eit</x:String>
+                            </scg:List>
+                          </uix:NSelectItem.Items>
+                          <uix:NSelectItem.Target>
+                            <uix:TargetAnchorable BrowserURL="vaww.hce-preprod.fsc.va.gov/ecams/CNSIControlServlet" DesignTimeRectangle="398, 219, 215, 25" ElementType="DropDown" ElementVisibilityArgument="Interactive" FullSelectorArgument="[string.Format(&quot;&lt;webctrl css-selector='body&amp;gt;div&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;form&amp;gt;div&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;div&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;table' tableRow='1' tag='TABLE' /&gt;&lt;webctrl tableRow='{0}' tag='SELECT' colName='Claim Adjustment Reason Code' /&gt;&quot;, rowToEnterData)]" Guid="7188da06-d918-478a-b70c-5fc9e6c992c3" InformativeScreenshot="108f8fe2a67bb64c40cb1605e6e79fc4.jpg" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Other Payer Adjustment Reason' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="[UiPath.UIAutomationNext.Enums.NWaitForReady.Complete]" />
+                          </uix:NSelectItem.Target>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </uix:NSelectItem>
+                        <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" ClipboardMode="Never" DelayAfter="1" DelayBefore="1" DisplayName="Type Into 'INPUT'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="382,57.333333333333336" sap2010:WorkflowViewState.IdRef="NTypeInto_3" InteractionMode="DebuggerApi" ScopeIdentifier="5c2b48f0-2a6e-412d-9c9a-140484122419" Text="[in_CoInsurance]" Version="V5">
+                          <uix:NTypeInto.Target>
+                            <uix:TargetAnchorable BrowserURL="vaww.hce-preprod.fsc.va.gov/ecams/CNSIControlServlet" DesignTimeRectangle="1291, 219, 215, 26" ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="[string.Format(&quot;&lt;webctrl css-selector='body&amp;gt;div&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;form&amp;gt;div&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;div&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;table' tableRow='1' tag='TABLE' /&gt;&lt;webctrl tableRow='{0}' tag='INPUT' type='Text' colName='Amount' /&gt;&quot;, rowToEnterData)]" Guid="ff075ce2-e65e-43ba-8cca-2d7572166d41" InformativeScreenshot="90c57edab34502c43eae0e7763fb5358.jpg" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Other Payer Adjustment Reason' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="[UiPath.UIAutomationNext.Enums.NWaitForReady.Complete]" />
+                          </uix:NTypeInto.Target>
+                          <uix:NTypeInto.VerifyOptions>
+                            <uix:VerifyExecutionTypeIntoOptions Mode="Appears">
+                              <uix:VerifyExecutionTypeIntoOptions.Retry>
+                                <InArgument x:TypeArguments="x:Boolean" />
+                              </uix:VerifyExecutionTypeIntoOptions.Retry>
+                              <uix:VerifyExecutionTypeIntoOptions.Timeout>
+                                <InArgument x:TypeArguments="x:Double" />
+                              </uix:VerifyExecutionTypeIntoOptions.Timeout>
+                            </uix:VerifyExecutionTypeIntoOptions>
+                          </uix:NTypeInto.VerifyOptions>
+                        </uix:NTypeInto>
+                        <uix:NKeyboardShortcuts ActivateBefore="True" ClickBeforeMode="None" DisplayName="Keyboard Shortcuts" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="382,57.333333333333336" sap2010:WorkflowViewState.IdRef="NKeyboardShortcuts_2" InteractionMode="HardwareEvents" ScopeIdentifier="5c2b48f0-2a6e-412d-9c9a-140484122419" Shortcuts="[d(hk)][k(Tab)][u(hk)]" Version="V5" />
+                        <uix:NClick ActivateBefore="True" ClickType="Single" DelayAfter="1" DelayBefore="1" DisplayName="Click 'Save'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="382,182" sap2010:WorkflowViewState.IdRef="NClick_2" InteractionMode="DebuggerApi" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="5c2b48f0-2a6e-412d-9c9a-140484122419" Version="V5">
+                          <uix:NClick.Target>
+                            <uix:TargetAnchorable BrowserURL="vaww.hce-preprod.fsc.va.gov/ecams/CNSIControlServlet" ContentHash="I1FybqUOaUav5e39L0PgvA" DesignTimeRectangle="1763, 263, 56, 24" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl parentid='frmClaimOtherPayersAdjReasonCode' tableRow='5' tag='TABLE' /&gt;&lt;webctrl id='btnSave' tableRow='1' tag='BUTTON' aaname='Save' parentid='frmClaimOtherPayersAdjReasonCode' tableCol='1' /&gt;" Guid="12093243-09a1-45b3-bb0c-4381a1bf6a92" InformativeScreenshot="6a8579665a6f2bddbf8612f0f400af37.jpg" Reference="36AnEsyVBUaLyN8dhOMJMw/c331VxP0-Eqbm7a7KvQMQA" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Other Payer Adjustment Reason' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="[UiPath.UIAutomationNext.Enums.NWaitForReady.Complete]" />
+                          </uix:NClick.Target>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </uix:NClick>
+                      </Sequence>
+                    </If.Then>
+                    <If.Else>
+                      <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,25.333333333333332" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="382,167.33333333333334" sap2010:WorkflowViewState.IdRef="LogMessage_8" Message="[&quot;No Need To Log Co Insurance&quot;]" />
+                      </Sequence>
+                    </If.Else>
+                  </If>
+                  <If Condition="[CDbl(in_CoPay) &gt; 0]" DisplayName="If CoPay Is &gt; 0" sap:VirtualizedContainerService.HintSize="382,57.333333333333336" sap2010:WorkflowViewState.IdRef="If_3">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <If.Then>
+                      <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="416,624" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                        <Sequence.Variables>
+                          <Variable x:TypeArguments="sd4:DataTable" Name="extractedDT" />
+                          <Variable x:TypeArguments="x:Int32" Default="0" Name="rowToEnterData" />
+                        </Sequence.Variables>
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="382,57.333333333333336" sap2010:WorkflowViewState.IdRef="LogMessage_12" Message="[&quot;Adding Data For Co Pay&quot;]" />
+                        <uix:NExtractDataGeneric x:TypeArguments="sd2:DataTable10" ContinueOnError="True" DelayAfter="1" DelayBefore="1" DisplayName="Extract Table Data 'Other Payer Adjustment …(1)'" ExtractDataSettings="&lt;Table xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xmlns:xsd='http://www.w3.org/2001/XMLSchema' Type='Table' AddCvHeader='true' IsScrollEnabled='false'&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column-0' ReferenceIdx='0' Name='Column-0'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Claim Adjustment Group Code' ReferenceIdx='1' Name='Claim Adjustment Group Code'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Claim Adjustment Reason Code' ReferenceIdx='2' Name='Claim Adjustment Reason Code'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Amount' ReferenceIdx='3' Name='Amount'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Quantity' ReferenceIdx='4' Name='Quantity'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&lt;/Table&gt;" ExtractMetadata="&lt;extract-table get_columns_name='1' get_empty_columns='1' columns_name_source='Longest'&gt;&lt;column name='Column-0' attr='fulltext' /&gt;&lt;column name='Claim Adjustment Group Code' attr='fulltext' /&gt;&lt;column name='Claim Adjustment Reason Code' attr='fulltext' /&gt;&lt;column name='Amount' attr='fulltext' /&gt;&lt;column name='Quantity' attr='fulltext' /&gt;&lt;/extract-table&gt;" ExtractedData="[extractedDT]" HealingAgentBehavior="Disabled" sap:VirtualizedContainerService.HintSize="382,57.333333333333336" sap2010:WorkflowViewState.IdRef="NExtractDataGeneric`1_12" InteractionMode="DebuggerApi" LimitExtractionTo="None" MaximumResults="0" ScopeIdentifier="5c2b48f0-2a6e-412d-9c9a-140484122419" Version="V5">
+                          <uix:NExtractDataGeneric.Target>
+                            <uix:TargetAnchorable BrowserURL="https://vaww.hce-preprod.fsc.va.gov/ecams/CNSIControlServlet#" ContentHash="1XDAWvNcX0mrLutnXZfO8w" DesignTimeRectangle="37, 194, 1846, 88" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl css-selector='body&amp;gt;div&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;form&amp;gt;div&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;div&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;table' tableRow='1' tag='TABLE' /&gt;" Guid="14780a9b-2016-4e43-a676-eac7f5a5c01f" InformativeScreenshot="f196413356cf472fbb8ee01f3e3c82c0.jpg" Reference="36AnEsyVBUaLyN8dhOMJMw/LGqnD1sokUyNGzATrrt0xw" ScopeSelectorArgument="&lt;html app='msedge.exe' htmlwindowname='7' title='Other Payer Adjustment Reason' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="[UiPath.UIAutomationNext.Enums.NWaitForReady.Complete]" />
+                          </uix:NExtractDataGeneric.Target>
+                        </uix:NExtractDataGeneric>
+                        <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="382,57.333333333333336" sap2010:WorkflowViewState.IdRef="CommentOut_2">
+                          <ui:CommentOut.Body>
+                            <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="416,190" sap2010:WorkflowViewState.IdRef="Sequence_12">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <uix:NExtractDataGeneric x:TypeArguments="sd3:DataTable8" ContinueOnError="True" DisplayName="Extract Table Data 'Other Payer Adjustment …'" ExtractDataSettings="&lt;Table xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xmlns:xsd='http://www.w3.org/2001/XMLSchema' Type='Table' AddCvHeader='true' IsScrollEnabled='false'&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column-0' ReferenceIdx='0' Name='Column-0' IsDeleted='true'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column-1' ReferenceIdx='1' Name='Column-1' IsDeleted='true'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column-2' ReferenceIdx='2' Name='Column-2' IsDeleted='true'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column-3' ReferenceIdx='3' Name='Column-3' IsDeleted='true'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column-4' ReferenceIdx='4' Name='Column-4' IsDeleted='true'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column-5' ReferenceIdx='5' Name='Column-5'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column-6' ReferenceIdx='6' Name='Column-6'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column-7' ReferenceIdx='7' Name='Column-7'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column-8' ReferenceIdx='8' Name='Column-8'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column-9' ReferenceIdx='9' Name='Column-9' IsDeleted='true'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column-10' ReferenceIdx='10' Name='Column-10' IsDeleted='true'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column-11' ReferenceIdx='11' Name='Column-11' IsDeleted='true'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column-12' ReferenceIdx='12' Name='Column-12' IsDeleted='true'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column-13' ReferenceIdx='13' Name='Column-13' IsDeleted='true'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&lt;/Table&gt;" ExtractMetadata="&lt;extract-table get_columns_name='1' get_empty_columns='1' columns_name_source='Longest'&gt;&lt;column name='Column-0' attr='fulltext' /&gt;&lt;column name='Column-1' attr='fulltext' /&gt;&lt;column name='Column-2' attr='fulltext' /&gt;&lt;column name='Column-3' attr='fulltext' /&gt;&lt;column name='Column-4' attr='fulltext' /&gt;&lt;column name='Column-5' attr='fulltext' /&gt;&lt;column name='Column-6' attr='fulltext' /&gt;&lt;column name='Column-7' attr='fulltext' /&gt;&lt;column name='Column-8' attr='fulltext' /&gt;&lt;column name='Column-9' attr='fulltext' /&gt;&lt;column name='Column-10' attr='fulltext' /&gt;&lt;column name='Column-11' attr='fulltext' /&gt;&lt;column name='Column-12' attr='fulltext' /&gt;&lt;column name='Column-13' attr='fulltext' /&gt;&lt;/extract-table&gt;" ExtractedData="[extractedDT]" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="382,130" sap2010:WorkflowViewState.IdRef="NExtractDataGeneric`1_3" LimitExtractionTo="None" MaximumResults="0" ScopeIdentifier="5c2b48f0-2a6e-412d-9c9a-140484122419" Version="V5">
+                                <uix:NExtractDataGeneric.Target>
+                                  <uix:TargetAnchorable BrowserURL="https://vaww.hce-preprod.fsc.va.gov/ecams/CNSIControlServlet" ContentHash="99vMV3sbWkemCdZJtiTGfA" DesignTimeRectangle="32, 184, 1856, 70" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aria-role='presentation' tableRow='2' tag='TABLE' /&gt;" Guid="b0ab9646-e927-411c-aa3f-580760d94802" InformativeScreenshot="7b856d0009835ca9a0fb949dac80d11a.jpg" Reference="36AnEsyVBUaLyN8dhOMJMw/UxwoPgJEiE63ZtYs9oWTBA" ScopeSelectorArgument="&lt;html app='msedge.exe' htmlwindowname='46' title='Other Payer Adjustment Reason' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                                </uix:NExtractDataGeneric.Target>
+                              </uix:NExtractDataGeneric>
+                            </Sequence>
+                          </ui:CommentOut.Body>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </ui:CommentOut>
+                        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="382,57.333333333333336" sap2010:WorkflowViewState.IdRef="LogMessage_6" Message="[&quot;Current Table Row Count: &quot; + extractedDT.RowCount.ToString]" />
+                        <Assign sap:VirtualizedContainerService.HintSize="382,57.333333333333336" sap2010:WorkflowViewState.IdRef="Assign_6">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:Int32">[rowToEnterData]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:Int32">[extractedDT.RowCount+1]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <uix:NSelectItem DelayAfter="1" DelayBefore="1" DisplayName="Select Item '-- Please Select --'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="382,57.333333333333336" sap2010:WorkflowViewState.IdRef="NSelectItem_5" Item="PR-Patient Responsibility" ScopeIdentifier="5c2b48f0-2a6e-412d-9c9a-140484122419" Version="V5">
+                          <uix:NSelectItem.Items>
+                            <scg:List x:TypeArguments="x:String" Capacity="6">
+                              <x:String>-- Please Select --</x:String>
+                              <x:String>CO-Contractual Obligations</x:String>
+                              <x:String>CR-Correction and Reversals</x:String>
+                              <x:String>OA-Other adjustments</x:String>
+                              <x:String>PI-Payer Initiated Reductions</x:String>
+                              <x:String>PR-Patient Responsibility</x:String>
+                            </scg:List>
+                          </uix:NSelectItem.Items>
+                          <uix:NSelectItem.Target>
+                            <uix:TargetAnchorable BrowserURL="vaww.hce-preprod.fsc.va.gov/ecams/CNSIControlServlet" DesignTimeRectangle="101, 219, 215, 25" ElementType="DropDown" ElementVisibilityArgument="Interactive" FullSelectorArgument="[string.Format(&quot;&lt;webctrl css-selector='body&amp;gt;div&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;form&amp;gt;div&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;div&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;table' tableRow='1' tag='TABLE' /&gt;&lt;webctrl id='ncmb_a:dbZzCLAIM_ADD_CODE-NEW_ADJUSTMENT_GROUP_LKPCD' tableRow='{0}' tag='SELECT' /&gt;&quot;, rowToEnterData)]" Guid="c7e81dc0-7024-4b2f-8d33-aa132b1435cc" InformativeScreenshot="47b9aace17bf62b4f3349d834a2938d8.jpg" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Other Payer Adjustment Reason' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="[UiPath.UIAutomationNext.Enums.NWaitForReady.Complete]" />
+                          </uix:NSelectItem.Target>
+                        </uix:NSelectItem>
+                        <uix:NSelectItem DelayAfter="1" DelayBefore="1" DisplayName="Select Item '-- Please Select --(1)'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="382,57.333333333333336" sap2010:WorkflowViewState.IdRef="NSelectItem_6" Item="3-Co-payment Amount" ScopeIdentifier="5c2b48f0-2a6e-412d-9c9a-140484122419" Version="V5">
+                          <uix:NSelectItem.Items>
+                            <scg:List x:TypeArguments="x:String" Capacity="50">
+                              <x:String>277-The disposition of the claim/service is undetermined during the premium payment grace period, per Health Insurance SHOP Exchange requirements. This claim/service will be reversed and corrected whe</x:String>
+                              <x:String>278-Performance program proficiency requirements not met. (Use only with Group Codes CO or PI) Usage: Refer to the 835 Healthcare Policy Identification Segment (loop 2110 Service Payment Information R</x:String>
+                              <x:String>279-Services not provided by Preferred network providers. Usage: Use this code when there are member network limitations. For example, using contracted providers not in the member's 'narrow' network.</x:String>
+                              <x:String>280-Claim received by the medical plan, but benefits not available under this plan. Submit these services to the patient's Pharmacy plan for further consideration.</x:String>
+                              <x:String>281-Deductible waived per contractual agreement. Use only with Group Code CO.</x:String>
+                              <x:String>282-The procedure/revenue code is inconsistent with the type of bill. Usage: Refer to the 835 Healthcare Policy Identification Segment (loop 2110 Service Payment Information REF), if present.</x:String>
+                              <x:String>283-Attending provider is not eligible to provide direction of care.</x:String>
+                              <x:String>284-Precertification/authorization/notification/pre-treatment number may be valid but does not apply to the billed services.</x:String>
+                              <x:String>285-Appeal procedures not followed</x:String>
+                              <x:String>286-Appeal time limits not met</x:String>
+                              <x:String>287-Referral exceeded</x:String>
+                              <x:String>288-Referral absent</x:String>
+                              <x:String>289-Services considered under the dental and medical plans, benefits not available.</x:String>
+                              <x:String>29-The time limit for filing has expired.</x:String>
+                              <x:String>290-Claim received by the dental plan, but benefits not available under this plan. Claim has been forwarded to the patient's medical plan for further consideration.</x:String>
+                              <x:String>291-Claim received by the medical plan, but benefits not available under this plan. Claim has been forwarded to the patient's dental plan for further consideration.</x:String>
+                              <x:String>292-Claim received by the medical plan, but benefits not available under this plan. Claim has been forwarded to the patient's pharmacy plan for further consideration.</x:String>
+                              <x:String>293-Payment made to employer.</x:String>
+                              <x:String>294-Payment made to attorney.</x:String>
+                              <x:String>295-Pharmacy Direct/Indirect Remuneration (DIR)</x:String>
+                              <x:String>296-Precertification/authorization/notification/pre-treatment number may be valid but does not apply to the provider.</x:String>
+                              <x:String>297-Claim received by the medical plan, but benefits not available under this plan. Submit these services to the patient's vision plan for further consideration.</x:String>
+                              <x:String>298-Claim received by the medical plan, but benefits not available under this plan. Claim has been forwarded to the patient's vision plan for further consideration.</x:String>
+                              <x:String>299-The billing provider is not eligible to receive payment for the service billed.</x:String>
+                              <x:String>3-Co-payment Amount</x:String>
+                              <x:String>300-Claim received by the Medical Plan, but benefits not available under this plan. Claim has been forwarded to the patient's Behavioral Health Plan for further consideration.</x:String>
+                              <x:String>301-Claim received by the Medical Plan, but benefits not available under this plan. Submit these services to the patient's Behavioral Health Plan for further consideration.</x:String>
+                              <x:String>302-Precertification/notification/authorization/pre-treatment time limit has expired.</x:String>
+                              <x:String>31-Patient cannot be identified as our insured.</x:String>
+                              <x:String>32-Our records indicate the patient is not an eligible dependent.</x:String>
+                              <x:String>33-Insured has no dependent coverage.</x:String>
+                              <x:String>34-Insured has no coverage for newborns.</x:String>
+                              <x:String>35-Lifetime benefit maximum has been reached.</x:String>
+                              <x:String>39-Services denied at the time authorization/pre-certification was requested.</x:String>
+                              <x:String>4-The procedure code is inconsistent with the modifier used. Usage: Refer to the 835 Healthcare Policy Identification Segment (loop 2110 Service Payment Information REF), if present.</x:String>
+                              <x:String>40-Charges do not meet qualifications for emergent/urgent care. Usage: Refer to the 835 Healthcare Policy Identification Segment (loop 2110 Service Payment Information REF), if present.</x:String>
+                              <x:String>44-Prompt-pay discount.</x:String>
+                              <x:String>45-Charge exceeds fee schedule/maximum allowable or contracted/legislated fee arrangement. Usage: This adjustment amount cannot equal the total service or claim charge amount; and must not duplicate p</x:String>
+                              <x:String>49-This is a non-covered service because it is a routine/preventive exam or a diagnostic/screening procedure done in conjunction with a routine/preventive exam. Usage: Refer to the 835 Healthcare Poli</x:String>
+                              <x:String>5-The procedure code/type of bill is inconsistent with the place of service. Usage: Refer to the 835 Healthcare Policy Identification Segment (loop 2110 Service Payment Information REF), if present.</x:String>
+                              <x:String>50-These are non-covered services because this is not deemed a 'medical necessity' by the payer. Usage: Refer to the 835 Healthcare Policy Identification Segment (loop 2110 Service Payment Information</x:String>
+                              <x:String>51-These are non-covered services because this is a pre-existing condition. Usage: Refer to the 835 Healthcare Policy Identification Segment (loop 2110 Service Payment Information REF), if present.</x:String>
+                              <x:String>53-Services by an immediate relative or a member of the same household are not covered.</x:String>
+                              <x:String>54-Multiple physicians/assistants are not covered in this case. Usage: Refer to the 835 Healthcare Policy Identification Segment (loop 2110 Service Payment Information REF), if present.</x:String>
+                              <x:String>55-Procedure/treatment/drug is deemed experimental/investigational by the payer. Usage: Refer to the 835 Healthcare Policy Identification Segment (loop 2110 Service Payment Information REF), if presen</x:String>
+                              <x:String>56-Procedure/treatment has not been deemed 'proven to be effective' by the payer. Usage: Refer to the 835 Healthcare Policy Identification Segment (loop 2110 Service Payment Information REF), if prese</x:String>
+                              <x:String>58-Treatment was deemed by the payer to have been rendered in an inappropriate or invalid place of service. Usage: Refer to the 835 Healthcare Policy Identification Segment (loop 2110 Service Payment</x:String>
+                              <x:String>59-Processed based on multiple or concurrent procedure rules. (For example multiple surgery or diagnostic imaging, concurrent anesthesia.) Usage: Refer to the 835 Healthcare Policy Identification Segm</x:String>
+                              <x:String>6-The procedure/revenue code is inconsistent with the patient's age. Usage: Refer to the 835 Healthcare Policy Identification Segment (loop 2110 Service Payment Information REF), if present.</x:String>
+                              <x:String>60-Charges for outpatient services are not covered when performed within a period of time prior to or after inpatient services.</x:String>
+                            </scg:List>
+                          </uix:NSelectItem.Items>
+                          <uix:NSelectItem.Target>
+                            <uix:TargetAnchorable BrowserURL="vaww.hce-preprod.fsc.va.gov/ecams/CNSIControlServlet" DesignTimeRectangle="398, 219, 215, 25" ElementType="DropDown" ElementVisibilityArgument="Interactive" FullSelectorArgument="[string.Format(&quot;&lt;webctrl css-selector='body&amp;gt;div&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;form&amp;gt;div&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;div&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;table' tableRow='1' tag='TABLE' /&gt;&lt;webctrl id='ncmb_a:dbZzCLAIM_ADD_CODE-NEW_ADJUSTMENT_REASON_CODE' tableRow='{0}' tag='SELECT' colName='Claim Adjustment Reason Code' /&gt;&quot;, rowToEnterData)]" Guid="f28da61a-0a21-4dc5-ace8-cecbea4cd84c" InformativeScreenshot="174f9e6d1801519fbe0ac2832b476e55.jpg" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Other Payer Adjustment Reason' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="[UiPath.UIAutomationNext.Enums.NWaitForReady.Complete]" />
+                          </uix:NSelectItem.Target>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </uix:NSelectItem>
+                        <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" ClipboardMode="Never" DelayAfter="1" DelayBefore="1" DisplayName="Type Into 'INPUT'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="382,57.333333333333336" sap2010:WorkflowViewState.IdRef="NTypeInto_6" InteractionMode="DebuggerApi" ScopeIdentifier="5c2b48f0-2a6e-412d-9c9a-140484122419" Text="[in_CoPay]" Version="V5">
+                          <uix:NTypeInto.Target>
+                            <uix:TargetAnchorable BrowserURL="vaww.hce-preprod.fsc.va.gov/ecams/CNSIControlServlet" DesignTimeRectangle="1291, 219, 215, 26" ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="[string.Format(&quot;&lt;webctrl css-selector='body&amp;gt;div&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;form&amp;gt;div&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;div&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;table' tableRow='1' tag='TABLE' /&gt;&lt;webctrl tableRow='{0}' tag='INPUT' type='Text' colName='Amount' /&gt;&quot;, rowToEnterData)]" Guid="ff075ce2-e65e-43ba-8cca-2d7572166d41" InformativeScreenshot="90c57edab34502c43eae0e7763fb5358.jpg" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Other Payer Adjustment Reason' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="[UiPath.UIAutomationNext.Enums.NWaitForReady.Complete]" />
+                          </uix:NTypeInto.Target>
+                          <uix:NTypeInto.VerifyOptions>
+                            <uix:VerifyExecutionTypeIntoOptions Mode="Appears">
+                              <uix:VerifyExecutionTypeIntoOptions.Retry>
+                                <InArgument x:TypeArguments="x:Boolean" />
+                              </uix:VerifyExecutionTypeIntoOptions.Retry>
+                              <uix:VerifyExecutionTypeIntoOptions.Timeout>
+                                <InArgument x:TypeArguments="x:Double" />
+                              </uix:VerifyExecutionTypeIntoOptions.Timeout>
+                            </uix:VerifyExecutionTypeIntoOptions>
+                          </uix:NTypeInto.VerifyOptions>
+                        </uix:NTypeInto>
+                        <uix:NKeyboardShortcuts ActivateBefore="True" ClickBeforeMode="None" DisplayName="Keyboard Shortcuts" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="382,57.333333333333336" sap2010:WorkflowViewState.IdRef="NKeyboardShortcuts_3" InteractionMode="HardwareEvents" ScopeIdentifier="5c2b48f0-2a6e-412d-9c9a-140484122419" Shortcuts="[d(hk)][k(Tab)][u(hk)]" Version="V5" />
+                        <uix:NClick ActivateBefore="True" ClickType="Single" DelayAfter="1" DelayBefore="1" DisplayName="Click 'Save'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="382,48" sap2010:WorkflowViewState.IdRef="NClick_3" InteractionMode="DebuggerApi" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="5c2b48f0-2a6e-412d-9c9a-140484122419" Version="V5">
+                          <uix:NClick.Target>
+                            <uix:TargetAnchorable BrowserURL="vaww.hce-preprod.fsc.va.gov/ecams/CNSIControlServlet" ContentHash="I1FybqUOaUav5e39L0PgvA" DesignTimeRectangle="1763, 263, 56, 24" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl parentid='frmClaimOtherPayersAdjReasonCode' tableRow='5' tag='TABLE' /&gt;&lt;webctrl id='btnSave' tableRow='1' tag='BUTTON' aaname='Save' parentid='frmClaimOtherPayersAdjReasonCode' tableCol='1' /&gt;" Guid="12093243-09a1-45b3-bb0c-4381a1bf6a92" InformativeScreenshot="6a8579665a6f2bddbf8612f0f400af37.jpg" Reference="36AnEsyVBUaLyN8dhOMJMw/c331VxP0-Eqbm7a7KvQMQA" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Other Payer Adjustment Reason' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="[UiPath.UIAutomationNext.Enums.NWaitForReady.Complete]" />
+                          </uix:NClick.Target>
+                        </uix:NClick>
+                      </Sequence>
+                    </If.Then>
+                    <If.Else>
+                      <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,25.333333333333332" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="382,167.33333333333334" sap2010:WorkflowViewState.IdRef="LogMessage_9" Message="[&quot;No Need To Log Co Pay&quot;]" />
+                      </Sequence>
+                    </If.Else>
+                  </If>
+                  <uix:NClick ActivateBefore="True" ClickType="Single" DelayAfter="1" DelayBefore="1" DisplayName="Click 'Save(1)'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="382,57.333333333333336" sap2010:WorkflowViewState.IdRef="NClick_4" InteractionMode="DebuggerApi" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="5c2b48f0-2a6e-412d-9c9a-140484122419" Version="V5">
+                    <uix:NClick.Target>
+                      <uix:TargetAnchorable BrowserURL="vaww.hce-preprod.fsc.va.gov/ecams/CNSIControlServlet" ContentHash="DSWwW-9jA0OohfrulNE1Fg" DesignTimeRectangle="1691, 420, 55, 24" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl idx='2' parentid='frmClaimOtherPayersAdjReasonCode' tableRow='5' tag='TABLE' /&gt;&lt;webctrl id='btnSaveRmtnc' tableRow='1' tag='BUTTON' aaname='Save' aria-label='Save Remittance Remark' parentid='frmClaimOtherPayersAdjReasonCode' /&gt;" Guid="4611f177-ba19-43b7-bf6c-f8b7f461ff5e" InformativeScreenshot="7c3baceaace5167fb5ec6fccf470a62b.jpg" Reference="36AnEsyVBUaLyN8dhOMJMw/gYxL3ctatkSGVY5rsGuuNQ" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Other Payer Adjustment Reason' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="[UiPath.UIAutomationNext.Enums.NWaitForReady.Complete]" />
+                    </uix:NClick.Target>
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </uix:NClick>
+                  <uix:NClick ActivateBefore="True" ClickType="Single" DelayAfter="1" DelayBefore="1" DisplayName="Click 'Cancel'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="382,48" sap2010:WorkflowViewState.IdRef="NClick_5" InteractionMode="DebuggerApi" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="5c2b48f0-2a6e-412d-9c9a-140484122419" Version="V5">
+                    <uix:NClick.Target>
+                      <uix:TargetAnchorable BrowserURL="vaww.hce-preprod.fsc.va.gov/ecams/CNSIControlServlet" ContentHash="GTwOtSndekm1lBziYB-hQQ" DesignTimeRectangle="1822, 420, 66, 24" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl idx='2' parentid='frmClaimOtherPayersAdjReasonCode' tableRow='5' tag='TABLE' /&gt;&lt;webctrl id='btnCancel' tableRow='1' tag='BUTTON' aaname='Cancel' innertext='Cancel' visibleinnertext='Cancel' /&gt;" Guid="62fb9960-ae37-4fbb-8cc3-aa99ce887c43" InformativeScreenshot="e5ed90d8887e464fae2715d2bc97c8c3.jpg" Reference="36AnEsyVBUaLyN8dhOMJMw/cr5EdY0qskCo6damOVlK3g" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Other Payer Adjustment Reason' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="[UiPath.UIAutomationNext.Enums.NWaitForReady.Complete]" />
+                    </uix:NClick.Target>
+                  </uix:NClick>
+                </Sequence>
+              </ActivityAction>
+            </uix:NApplicationCard.Body>
+            <uix:NApplicationCard.OCREngine>
+              <ActivityFunc x:TypeArguments="sd:Image, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))">
+                <ActivityFunc.Argument>
+                  <DelegateInArgument x:TypeArguments="sd:Image" Name="Image" />
+                </ActivityFunc.Argument>
+              </ActivityFunc>
+            </uix:NApplicationCard.OCREngine>
+            <uix:NApplicationCard.TargetApp>
+              <uix:TargetApp Area="-1920, 0, 1920, 1032" BrowserType="Edge" ContentHash="VrfDtrZEUUqivv5DtftUWg" IconBase64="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" InformativeScreenshot="2d0a1b0ffe99e6257610dd4794732300.jpg" Reference="36AnEsyVBUaLyN8dhOMJMw/v_gCSrp0sU2pbUfNguBqcA" Selector="&lt;html app='msedge.exe' title='Other Payer Adjustment Reason' /&gt;" Url="[in_HCEURL]" Version="V2">
+                <uix:TargetApp.Arguments>
+                  <InArgument x:TypeArguments="x:String" />
+                </uix:TargetApp.Arguments>
+                <uix:TargetApp.WorkingDirectory>
+                  <InArgument x:TypeArguments="x:String" />
+                </uix:TargetApp.WorkingDirectory>
+              </uix:TargetApp>
+            </uix:NApplicationCard.TargetApp>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsPinned">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </uix:NApplicationCard>
+        </Sequence>
+      </uix:NCheckState.IfExists>
+      <uix:NCheckState.IfNotExists>
+        <Sequence DisplayName="Target does not appear" sap:VirtualizedContainerService.HintSize="484,108" sap2010:WorkflowViewState.IdRef="Sequence_3">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              <x:Boolean x:Key="IsPinned">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Throw Exception="[New SystemException(&quot;SE_Unable To Locate Other Payer Adjustment Reason Window&quot;)]" sap:VirtualizedContainerService.HintSize="416,48" sap2010:WorkflowViewState.IdRef="Throw_1" />
+        </Sequence>
+      </uix:NCheckState.IfNotExists>
+      <uix:NCheckState.Target>
+        <uix:TargetAnchorable ContentHash="yiQelqL610ucBst7yy-chQ" DesignTimeRectangle="8, 0, 1904, 1024" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;ctrl name='Other Payer Adjustment Reason - Microsoft Edge' role='pane' /&gt;&lt;ctrl idx='2' role='pane' /&gt;" Guid="ce19ce65-f049-4013-923b-44480c246197" InformativeScreenshot="1764a8b1f6547311e6509e6d7a8b61c1.jpg" Reference="36AnEsyVBUaLyN8dhOMJMw/OCmLdt_GK02LQhiGaDaVoA" ScopeSelectorArgument="&lt;wnd app='msedge.exe' cls='Chrome_WidgetWin_1' title='Other Payer Adjustment Reason - Work - Microsoft​ Edge' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="None" />
+      </uix:NCheckState.Target>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </uix:NCheckState>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="518,48" sap2010:WorkflowViewState.IdRef="LogMessage_2" Message="[&quot;Completed 'Add Other Payer Adjustment Reason.xaml'&quot;]" />
+  </Sequence>
+</Activity>

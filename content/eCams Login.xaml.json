@@ -1,0 +1,33 @@
+{
+  "DisplayName": "eCams Login",
+  "Tooltip": null,
+  "HelpLink": null,
+  "Color": null,
+  "OriginalIconFileName": null,
+  "Arguments": [
+    {
+      "Name": "in_eCamsHCEURL",
+      "DisplayName": "in_eCamsHCEURL",
+      "Category": null,
+      "Tooltip": null,
+      "Placeholder": "https://vaww.hce.fsc.va.gov/ecams/CNSIControlServlet",
+      "Widget": null,
+      "IsRequired": false,
+      "IsPrincipal": true,
+      "ArgumentType": 0,
+      "DataSourceItems": null
+    },
+    {
+      "Name": "in_LoginLoopCounter",
+      "DisplayName": "in_LoginLoopCounter",
+      "Category": null,
+      "Tooltip": null,
+      "Placeholder": "0",
+      "Widget": null,
+      "IsRequired": false,
+      "IsPrincipal": true,
+      "ArgumentType": 0,
+      "DataSourceItems": null
+    }
+  ]
+}
